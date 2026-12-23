@@ -1,7 +1,6 @@
 import './globals.css'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import FloatingCTA from '../components/FloatingCTA'
 import GoogleAnalytics from '../components/GoogleAnalytics'
 import PageTransition from '../components/PageTransition'
 import type { Metadata } from 'next'
@@ -41,7 +40,6 @@ export const metadata: Metadata = {
     'cooling water treatment',
     'condenser efficiency',
     'wet-cooled power station',
-    'Eskom',
     'biofouling',
     'corrosion inhibitor',
     'cooling tower',
@@ -122,7 +120,6 @@ export default function RootLayout({
         <div id="main-content" tabIndex={-1} className="min-h-screen">
           <PageTransition>{children}</PageTransition>
         </div>
-        <FloatingCTA />
         <Footer />
       </body>
     </html>

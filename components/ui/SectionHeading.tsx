@@ -27,26 +27,24 @@ export default function SectionHeading({
         <FadeIn>
             <div
                 className={cn(
-                    'mb-12 lg:mb-16',
+                    'mb-10 lg:mb-12',
                     centered && 'text-center',
                     className
                 )}
             >
                 {tag && (
-                    <span
+                    <p
                         className={cn(
-                            'inline-block px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] rounded-full mb-4',
-                            dark
-                                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                                : 'bg-emerald-50 text-emerald-700 border border-emerald-100'
+                            'text-xs font-semibold uppercase tracking-[0.16em]',
+                            dark ? 'text-emerald-300' : 'text-emerald-700'
                         )}
                     >
                         {tag}
-                    </span>
+                    </p>
                 )}
                 <TitleTag
                     className={cn(
-                        'text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6 leading-[1.1]',
+                        'mt-3 text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl',
                         dark ? 'text-white' : 'text-slate-900'
                     )}
                 >
@@ -55,9 +53,9 @@ export default function SectionHeading({
                 {description && (
                     <p
                         className={cn(
-                            'text-lg md:text-xl leading-relaxed max-w-3xl',
-                            centered && 'mx-auto',
-                            dark ? 'text-slate-400' : 'text-slate-600'
+                            'mt-4 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8',
+                            centered ? 'mx-auto' : 'mr-auto',
+                            dark ? 'text-slate-300' : 'text-slate-600'
                         )}
                     >
                         {description}

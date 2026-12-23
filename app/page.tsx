@@ -51,22 +51,24 @@ export default function Home() {
       {/* 2. CONTEXT: Visual Industry Solutions */}
       <VisualIndustryGrid />
 
-      {/* 3. PROOF: Live Performance Dashboard */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 rounded-full mb-4">
-              Illustrative Scenario
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mb-4">
-              See the TES Review Loop in Action
+      {/* 3. PROOF: Illustrative performance view */}
+      <section className="border-t border-slate-200/70 bg-[#f7f7f4] py-16 lg:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+              Illustrative scenario
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              See the TES review loop in action.
             </h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+            <p className="mt-4 text-base leading-7 text-slate-600">
               Illustrative demonstration of how TR and TTD can be tracked through a baseline,
               intervention and review window using station data.
             </p>
           </div>
-          <LiveDashboard />
+          <div className="mt-8">
+            <LiveDashboard />
+          </div>
         </div>
       </section>
 

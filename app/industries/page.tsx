@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { INDUSTRIES_DATA } from "@/lib/data";
 // REMOVED: FadeIn (Too flashy)
-import SectionHeading from "@/components/ui/SectionHeading";
+import SystemHeader from "@/components/SystemHeader";
 // REMOVED: NavIcons import (Using inline SVG for safety)
 import { Button } from "@/components/ui/Button";
 
@@ -33,19 +33,12 @@ export default function IndustriesPage() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Header Section */}
-      <section className="relative py-24 lg:py-32 overflow-hidden border-b border-slate-200">
-        <div className="absolute inset-0 bg-slate-50 z-0" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            titleAs="h1"
-            tag="Core Infrastructure"
-            title="Sectors Engineered for Thermal Recovery."
-            description="Our primary → secondary baseline methodology is designed for high-MW environments where cooling-water performance is a critical production constraint."
-          />
-        </div>
-      </section>
+      {/* Header */}
+      <SystemHeader
+        tag="Core Infrastructure"
+        title="Sectors Engineered for Thermal Recovery."
+        description="Our primary → secondary baseline methodology is designed for high-MW environments where cooling-water performance is a critical production constraint."
+      />
 
       {/* Industries Grid (Static & Serious) */}
       <section className="py-20 lg:py-32">
@@ -94,7 +87,7 @@ export default function IndustriesPage() {
                     ))}
                   </div>
 
-                  <Button asChild variant="secondary" className="border-slate-200 hover:bg-slate-50">
+                  <Button asChild variant="secondary" className="border-slate-200 hover:bg-[#f7f7f4]">
                     <Link href={`/industries/${industry.slug}`}>
                       Technical Specifications
                       {/* Inline SVG Arrow */}
@@ -110,31 +103,34 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      {/* Final CTA (Updated for Engineering Access) */}
-      <section className="bg-slate-900 py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Engineering Assessment
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto mb-12">
-            We provide a high-level technical audit of your thermal delta potential based on your current condenser data sheets.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {/* Primary: Request Specs */}
-            <Button asChild size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white border-none">
-              <Link href="/contact">
-                Request Specifications
-              </Link>
-            </Button>
-
-            {/* Secondary: WhatsApp Safety Net */}
+      {/* Final CTA */}
+      <section className="border-t border-slate-200/70 bg-[#f7f7f4] py-16 lg:py-20">
+        <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+              Engineering assessment
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              Engineering Assessment
+            </h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              We provide a high-level technical audit of your thermal delta potential based on your current condenser data sheets.
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <Link
+              href="/contact"
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-slate-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+            >
+              Request Specifications
+            </Link>
             <a
               href="https://wa.me/27794648298"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-8 py-4 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+              className="text-sm font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline"
             >
-              <span className="mr-2">⚡</span> Talk to Engineering
+              Talk to Engineering
             </a>
           </div>
         </div>

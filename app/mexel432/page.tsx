@@ -104,7 +104,6 @@ export default function MexelProductPage() {
         title="Mexel®432 Performance Emulsion."
         description="Mexel®432 is a proprietary filming polyamine that acts as a surface-active agent. It is assessed for cooling-water systems where surface condition, fouling behaviour and site chemistry need a structured review."
         continuity="Technical specifications and application data."
-        currentLabel="Mexel®432 Specs"
       />
 
       <section className="border-b bg-white">
@@ -142,7 +141,7 @@ export default function MexelProductPage() {
               },
             ].map((item, index) => (
               <FadeIn key={item.title} delay={index * 100}>
-                <div className="h-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-sm">
+                <div className="h-full overflow-hidden rounded-xl border border-slate-200 bg-[#f7f7f4] shadow-sm">
                   <div className="relative aspect-[4/3]">
                     <Image
                       src={item.image}
@@ -164,7 +163,7 @@ export default function MexelProductPage() {
       </section>
 
       {/* Mode of Action - The "Science" bit */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -228,7 +227,7 @@ export default function MexelProductPage() {
               <h3 className="text-lg font-bold text-slate-900 mb-4">Typical Dosing Parameters</h3>
               <div className="overflow-hidden rounded-lg border border-slate-200">
                 <table className="min-w-full divide-y divide-slate-200">
-                  <thead className="bg-slate-50">
+                  <thead className="bg-[#f7f7f4]">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-700">
                         System Type
@@ -261,7 +260,7 @@ export default function MexelProductPage() {
             {/* TES Integration */}
             <FadeIn delay={200}>
               <h3 className="text-lg font-bold text-slate-900 mb-4">TES IoT Integration</h3>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 space-y-4">
+              <div className="rounded-xl border border-slate-200 bg-[#f7f7f4] p-6 space-y-4">
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 mt-1">
                     <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
@@ -331,7 +330,7 @@ export default function MexelProductPage() {
                       { prop: "Shelf Life", val: "12 months (stored 5-35°C)" },
                     ].map((row) => (
                       <tr key={row.prop}>
-                        <td className="w-1/3 px-4 py-4 text-sm font-medium text-slate-900 bg-slate-50 sm:px-6">
+                        <td className="w-1/3 px-4 py-4 text-sm font-medium text-slate-900 bg-[#f7f7f4] sm:px-6">
                           {row.prop}
                         </td>
                         <td className="px-4 py-4 text-sm text-slate-600 font-mono sm:px-6">
@@ -388,7 +387,7 @@ export default function MexelProductPage() {
       </section>
 
       {/* Performance Validation Data */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -541,7 +540,7 @@ export default function MexelProductPage() {
 
           <div className="mt-10 hidden overflow-hidden rounded-lg border border-slate-200 md:block">
             <table className="min-w-full divide-y divide-slate-200">
-              <thead className="bg-slate-50">
+              <thead className="bg-[#f7f7f4]">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-700">
                     Criteria
@@ -557,7 +556,7 @@ export default function MexelProductPage() {
               <tbody className="divide-y divide-slate-200 bg-white">
                 {comparisonRows.map((row) => (
                   <tr key={row.criteria}>
-                    <td className="px-6 py-4 text-sm font-medium text-slate-900 bg-slate-50">
+                    <td className="px-6 py-4 text-sm font-medium text-slate-900 bg-[#f7f7f4]">
                       {row.criteria}
                     </td>
                     <td className="px-6 py-4 text-sm text-emerald-700 font-medium">
@@ -575,7 +574,7 @@ export default function MexelProductPage() {
       </section>
 
       {/* Safety & Handling */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -678,7 +677,7 @@ export default function MexelProductPage() {
               },
             ].map((faq, index) => (
               <FadeIn key={index} delay={index * 50}>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-6">
+                <div className="rounded-lg border border-slate-200 bg-[#f7f7f4] p-6">
                   <h3 className="font-bold text-slate-900 mb-2">{faq.q}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
                 </div>
@@ -689,32 +688,37 @@ export default function MexelProductPage() {
       </section>
 
       {/* Supply & Logistics */}
-      <section className="bg-slate-900 py-16">
-        <div className="mx-auto max-w-6xl px-4 text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">Supply Specifications</h2>
-          <p className="text-slate-400 mb-10 max-w-2xl mx-auto">
-            Mexel®432 is a strategic consumable. We manage the supply chain to ensure consistent site availability.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-6">
-            {/* Download CTA */}
-            <Link
-              href="/contact"
-              className={buttonVariants({ variant: "default", className: "flex items-center gap-2 rounded-lg py-3" })}
-            >
-              <Icons.Download className="w-5 h-5" />
-              Request SDS & TDS
-            </Link>
-
-            {/* WhatsApp */}
-            <a
-              href="https://wa.me/27794648298"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-lg border border-slate-600 px-6 py-3 font-semibold text-white hover:bg-slate-800 transition-all"
-            >
-              Check Stock Availability
-            </a>
+      <section className="border-t border-slate-200/70 bg-[#f7f7f4] py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+                Supply &amp; logistics
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+                Supply Specifications
+              </h2>
+              <p className="mt-4 text-base leading-7 text-slate-600">
+                Mexel®432 is a strategic consumable. We manage the supply chain to ensure consistent site availability.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className={buttonVariants({ className: "h-12 gap-2 rounded-lg px-6" })}
+              >
+                <Icons.Download className="h-4 w-4" />
+                Request SDS &amp; TDS
+              </Link>
+              <a
+                href="https://wa.me/27794648298"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-slate-300 px-6 text-sm font-semibold text-slate-900 transition-colors hover:bg-white"
+              >
+                Check Stock Availability
+              </a>
+            </div>
           </div>
         </div>
       </section>

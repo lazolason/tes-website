@@ -21,8 +21,6 @@ export default function ApplicationsPage() {
         title="Application pathways for TES pilots."
         description="TES pilots follow baseline → intervention → review using condenser indicators (TR, TTD, vacuum) with traceable dosing records."
         continuity="This is how the TES system is applied in practice."
-        currentLabel="Pilots"
-        activeSteps={[2, 3]}
       />
 
       {/* SECTION 1: Condenser Efficiency (Eskom) */}
@@ -81,7 +79,7 @@ export default function ApplicationsPage() {
       </section>
 
       {/* SECTION 2: Cooling Tower Preservation (Industrial) */}
-      <section id="cooling-towers" className="scroll-mt-20 border-b bg-slate-50">
+      <section id="cooling-towers" className="scroll-mt-20 border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div className="relative order-last lg:order-first aspect-video overflow-hidden rounded-2xl shadow-2xl lg:aspect-square">
@@ -136,7 +134,7 @@ export default function ApplicationsPage() {
       </section>
 
       {/* TES building blocks in context – with placeholders */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
           <h2 className="text-xl font-semibold text-slate-900">
             The same four TES building blocks, applied to different sites.

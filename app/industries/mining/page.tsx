@@ -5,6 +5,7 @@ import FadeIn from "@/components/FadeIn";
 import type { Metadata } from "next";
 import { ArrowRightIcon } from "@/components/icons/NavIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
+import SystemHeader from "@/components/SystemHeader";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = buildMetadata({
@@ -18,42 +19,12 @@ export const metadata: Metadata = buildMetadata({
 export default function MiningPage() {
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-slate-900 z-0">
-          <Image
-            src="/mining-v2.webp?v=4"
-            alt="Mining operations"
-            fill
-            className="object-cover opacity-40"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 rounded-full mb-6 border border-emerald-500/20">
-              Industries / Mining & Minerals
-            </span>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-8 leading-[1.1]">
-              Stability for <br />
-              <span className="text-emerald-400">Complex Mining Circuits.</span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
-              Mines and concentrators often run large open cooling circuits with variable water quality.
-              TES provides the operational discipline needed to maintain heat transfer on critical process loops.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="shadow-xl shadow-emerald-900/40 hover:-translate-y-1">
-                <Link href="/contact">
-                  Engineering Enquiry
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Header */}
+      <SystemHeader
+        tag="Industries / Mining & Minerals"
+        title="Stability for Complex Mining Circuits."
+        description="Mines and concentrators often run large open cooling circuits with variable water quality. TES provides a structured approach to help maintain heat transfer on critical process loops, subject to site conditions."
+      />
 
       {/* Schematic & Problem Solving */}
       <section className="py-20 lg:py-32 border-b border-slate-100">
@@ -88,7 +59,7 @@ export default function MiningPage() {
             </div>
 
             <FadeIn delay={300}>
-              <div className="relative bg-slate-50 rounded-[2rem] p-8 border border-slate-100 shadow-inner">
+              <div className="relative bg-[#f7f7f4] rounded-[2rem] p-8 border border-slate-100 shadow-inner">
                 <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl border border-white">
                   <Image
                     src="/mining-v2.webp?v=4"
@@ -107,7 +78,7 @@ export default function MiningPage() {
       </section>
 
       {/* Benefits Grid */}
-      <section className="py-20 lg:py-32 bg-slate-50">
+      <section className="py-20 lg:py-32 bg-[#f7f7f4]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8">
             {[
@@ -127,7 +98,7 @@ export default function MiningPage() {
       </section>
 
       {/* 5. Minerals Processing Alignment */}
-      <section className="py-24 lg:py-32 bg-slate-50">
+      <section className="py-24 lg:py-32 bg-[#f7f7f4]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>

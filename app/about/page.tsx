@@ -1,7 +1,7 @@
 import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
-import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
+import SystemHeader from "@/components/SystemHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = buildMetadata({
@@ -15,87 +15,59 @@ export const metadata: Metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero — dark, image-backed */}
-      <section className="relative overflow-hidden bg-slate-900 pt-24 pb-20 text-white">
-        <div className="absolute inset-0 bg-[url('/power-gen.webp')] bg-cover bg-center opacity-20" />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900/90 to-transparent" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4">About</p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 max-w-3xl leading-[1.1]">
-            Engineering-led thermal efficiency.
-          </h1>
-          <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">
-            Mexel Energy Sustain (Pty) Ltd is a South African company combining Mexel®432
-            chemistry, IoT dosing and data-driven verification to address cold-end fouling
-            where site data shows a measurable condenser or cooling-water performance penalty.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <span className="rounded-full bg-emerald-500/20 border border-emerald-500/30 px-4 py-1.5 text-xs font-semibold text-emerald-300 uppercase tracking-wider">
-              Mexel®432 Chemistry
-            </span>
-            <span className="rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-semibold text-white/80 uppercase tracking-wider">
-              IoT Dosing
-            </span>
-            <span className="rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-semibold text-white/80 uppercase tracking-wider">
-              ASME PTC 12.2 Aligned
-            </span>
-            <span className="rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-semibold text-white/80 uppercase tracking-wider">
-              Site-Specific Review
-            </span>
-          </div>
-        </div>
-      </section>
+      {/* Hero — light editorial */}
+      <SystemHeader
+        tag="About"
+        title="Engineering-led thermal efficiency."
+        description="Mexel Energy Sustain (Pty) Ltd is a South African company combining Mexel®432 chemistry, IoT dosing and data-driven verification to address cold-end fouling where site data shows a measurable condenser or cooling-water performance penalty."
+      />
 
-      {/* Stats band */}
-      <section className="bg-emerald-600 text-white py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 text-center">
+      {/* Evidence figures */}
+      <section className="border-b border-slate-200/70 bg-white py-10">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <div>
-              <p className="text-3xl font-bold">30%</p>
-              <p className="text-emerald-100 text-sm mt-1">Cleanliness-factor improvement<br/><span className="text-xs text-emerald-50">(Kriel Unit 6, report conclusion)</span></p>
+              <p className="text-3xl font-semibold tracking-tight text-slate-900">30%</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                Cleanliness-factor improvement
+                <span className="block text-xs text-slate-500">(Kriel Unit 6, report conclusion)</span>
+              </p>
             </div>
             <div>
-              <p className="text-3xl font-bold">4.3°C</p>
-              <p className="text-emerald-100 text-sm mt-1">Later actual TTD<br/><span className="text-xs text-emerald-50">(Kriel Unit 6 report observation)</span></p>
+              <p className="text-3xl font-semibold tracking-tight text-slate-900">4.3°C</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                Later actual TTD
+                <span className="block text-xs text-slate-500">(Kriel Unit 6 report observation)</span>
+              </p>
             </div>
             <div>
-              <p className="text-3xl font-bold">5ppm</p>
-              <p className="text-emerald-100 text-sm mt-1">Daily trial dose<br/><span className="text-xs text-emerald-50">(30 min/day Kriel protocol)</span></p>
+              <p className="text-3xl font-semibold tracking-tight text-slate-900">5ppm</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                Daily trial dose
+                <span className="block text-xs text-slate-500">(30 min/day Kriel protocol)</span>
+              </p>
             </div>
             <div>
-              <p className="text-3xl font-bold">93%</p>
-              <p className="text-emerald-100 text-sm mt-1">Aerobic bacteria kill<br/><span className="text-xs text-emerald-50">(Lab biocide comparison, report p.14)</span></p>
+              <p className="text-3xl font-semibold tracking-tight text-slate-900">93%</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                Aerobic bacteria kill
+                <span className="block text-xs text-slate-500">(Lab biocide comparison, report p.14)</span>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Evidence references */}
-      <section className="border-b bg-slate-50 py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <p className="text-sm font-semibold text-slate-500 uppercase tracking-widest shrink-0">
-              Technical Documents Available On Request
-            </p>
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-8 gap-y-4">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                SDS/TDS
-              </span>
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Kriel RT&amp;D Report
-              </span>
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Verification Protocol
-              </span>
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Environmental Review Docs
-              </span>
-            </div>
-          </div>
+      <section className="border-b border-slate-200/70 bg-[#f7f7f4] py-6">
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 sm:px-6 md:flex-row md:items-baseline md:gap-6 lg:px-8">
+          <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+            Technical documents
+          </p>
+          <p className="text-sm leading-6 text-slate-600">
+            Available on request: SDS/TDS, Kriel RT&amp;D Report, Verification Protocol and
+            Environmental Review Docs.
+          </p>
         </div>
       </section>
 
@@ -139,7 +111,7 @@ export default function AboutPage() {
       </section>
 
       {/* Why TES exists */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
           <h2 className="text-xl font-semibold text-slate-900">Why TES exists</h2>
           <div className="mt-4 grid gap-8 md:grid-cols-2">
@@ -197,7 +169,7 @@ export default function AboutPage() {
       </section>
 
       {/* Evidence & Timeline */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
             Evidence and verification timeline
@@ -291,7 +263,7 @@ export default function AboutPage() {
       </section>
 
       {/* Industrial clients */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
           <h2 className="text-xl font-semibold text-slate-900">
             Industrial cooling-water clients
@@ -319,32 +291,32 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-slate-50 py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-900 rounded-2xl p-10 sm:p-14 text-center shadow-xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4">Talk to us</p>
-            <h2 className="text-3xl font-bold text-white mb-4">
+      <section className="border-t border-slate-200/70 bg-[#f7f7f4] py-16 lg:py-20">
+        <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">Talk to us</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               Is TES right for your station?
             </h2>
-            <p className="text-slate-300 mb-10 max-w-xl mx-auto leading-relaxed">
+            <p className="mt-4 text-base leading-7 text-slate-600">
               If you manage a wet-cooled unit or industrial cooling-water system,
               a short technical discussion is usually enough to see if there is a
               realistic path to efficiency recovery.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex justify-center items-center rounded-xl bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-900/40 hover:bg-emerald-700 transition-colors"
-              >
-                Contact Engineering
-              </Link>
-              <Link
-                href="/tes"
-                className="inline-flex justify-center items-center rounded-xl bg-white/10 px-8 py-4 text-sm font-bold text-white border border-white/20 hover:bg-white/20 transition-colors"
-              >
-                TES System Overview
-              </Link>
-            </div>
+          </div>
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <Link
+              href="/contact"
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-slate-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+            >
+              Contact Engineering
+            </Link>
+            <Link
+              href="/tes"
+              className="text-sm font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline"
+            >
+              TES System Overview
+            </Link>
           </div>
         </div>
       </section>

@@ -4,12 +4,13 @@
 
 body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #334155;
 }
 
-/* Apply display font to all headings for distinctive visual hierarchy */
+/* Apply display font to all headings for a clear, calm hierarchy */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display), var(--font-inter), sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 @layer utilities {
@@ -20,13 +21,12 @@ h1, h2, h3, h4, h5, h6 {
                       linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
   }
 
-  /* Subtle mesh gradient for depth */
+  /* Calm off-white surface used across sections */
   .bg-mesh-gradient {
-    background-color: #f8fafc;
+    background-color: #f7f7f4;
     background-image:
-        radial-gradient(at 0% 0%, rgba(108, 255, 71, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(200, 200, 200, 0.1) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(108, 255, 71, 0.05) 0px, transparent 50%);
+        radial-gradient(at 0% 0%, rgba(4, 120, 87, 0.04) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(100, 116, 139, 0.05) 0px, transparent 50%);
   }
 
   .animate-mesh {
@@ -34,17 +34,17 @@ h1, h2, h3, h4, h5, h6 {
     animation: mesh-flow 15s ease-in-out infinite;
   }
 
-  /* Subtle gradient overlays for section depth */
+  /* Quiet neutral section backgrounds */
   .bg-gradient-emerald {
-    background: linear-gradient(135deg, rgba(240, 253, 244, 0.5) 0%, rgba(255, 255, 255, 1) 100%);
+    background: #f7f7f4;
   }
 
   .bg-gradient-slate {
-    background: linear-gradient(135deg, rgba(248, 250, 252, 1) 0%, rgba(255, 255, 255, 0.95) 100%);
+    background: #f7f7f4;
   }
 
   .bg-gradient-accent {
-    background: linear-gradient(to bottom, transparent 0%, rgba(16, 185, 129, 0.02) 100%);
+    background: #f7f7f4;
   }
 
   /* Universal focus ring for accessibility */

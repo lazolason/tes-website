@@ -13,7 +13,7 @@ const ModernProcess = dynamic(() => import("../../components/ModernProcess"), {
 });
 
 const CoolingSchematic = dynamic(() => import("../../components/CoolingSchematic"), {
-  loading: () => <div className="h-96 bg-slate-50 animate-pulse" />,
+  loading: () => <div className="h-96 bg-[#f7f7f4] animate-pulse" />,
 });
 
 // INLINE ICONS to prevent dependency errors and keep the system robust
@@ -71,11 +71,10 @@ export default function TesPage() {
         title="Integrated Hardware & Emulsion System."
         description="TES is a system comprising controlled dosing units, the Mexel®432 consumable emulsion, and telemetry integration. The system doses at defined intervals so station data can be reviewed against baseline conditions."
         continuity="System specifications and component breakdown."
-        currentLabel="System Architecture"
       />
 
       {/* The product definition supports procurement and technical scoping. */}
-      <section className="border-b bg-slate-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -156,7 +155,7 @@ export default function TesPage() {
                 ].map((item) => (
                   <div
                     key={item.title}
-                    className="group rounded-lg border border-slate-200 bg-slate-50 p-4"
+                    className="group rounded-lg border border-slate-200 bg-[#f7f7f4] p-4"
                   >
                     <span className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
                       {item.title}
@@ -189,7 +188,7 @@ export default function TesPage() {
           </FadeIn>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <FadeIn delay={100}>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm h-full">
+              <div className="rounded-xl border border-slate-200 bg-[#f7f7f4] p-6 shadow-sm h-full">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 bg-white rounded-lg border border-slate-200">
                     <Icons.Hardware className="w-6 h-6 text-slate-700" />
@@ -203,7 +202,7 @@ export default function TesPage() {
               </div>
             </FadeIn>
             <FadeIn delay={200}>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm h-full">
+              <div className="rounded-xl border border-slate-200 bg-[#f7f7f4] p-6 shadow-sm h-full">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 bg-white rounded-lg border border-slate-200">
                     <Icons.Chemistry className="w-6 h-6 text-slate-700" />
@@ -221,35 +220,35 @@ export default function TesPage() {
       </section>
 
       {/* CTA - Engineering Focus */}
-      <section className="bg-slate-900">
-        <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
-          <div className="relative overflow-hidden rounded-2xl border border-slate-700 bg-slate-800 shadow-2xl">
-            <div className="relative flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between">
-              <div className="flex-1">
-                <h2 className="text-xl font-bold text-white mb-2">
-                  System Specifications
-                </h2>
-                <p className="text-sm text-slate-400 leading-relaxed max-w-xl">
-                  Request the technical data sheets for the Mexel®432 emulsion and the Dosing Unit skid layout.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3 text-sm flex-shrink-0">
-                <Link
-                  href="/contact"
-                  className={buttonVariants({ variant: "default", className: "inline-flex items-center justify-center rounded-lg py-3" })}
-                >
-                  Request Data Sheets
-                </Link>
-                {/* WHATSAPP SAFETY NET */}
-                <a
-                  href="https://wa.me/27794648298"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-lg border border-slate-600 bg-transparent px-6 py-3 font-semibold text-white hover:bg-slate-700"
-                >
-                  Talk to Engineering
-                </a>
-              </div>
+      <section className="border-t border-slate-200/70 bg-[#f7f7f4]">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+                Specifications
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+                System Specifications
+              </h2>
+              <p className="mt-4 text-base leading-7 text-slate-600">
+                Request the technical data sheets for the Mexel®432 emulsion and the Dosing Unit skid layout.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className={buttonVariants({ className: "inline-flex h-12 items-center justify-center rounded-lg px-6" })}
+              >
+                Request Data Sheets
+              </Link>
+              <a
+                href="https://wa.me/27794648298"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-slate-300 px-6 text-sm font-semibold text-slate-900 transition-colors hover:bg-white"
+              >
+                Talk to Engineering
+              </a>
             </div>
           </div>
         </div>

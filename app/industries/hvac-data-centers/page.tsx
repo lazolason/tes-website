@@ -5,6 +5,7 @@ import FadeIn from "@/components/FadeIn";
 import type { Metadata } from "next";
 import { ArrowRightIcon } from "@/components/icons/NavIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
+import SystemHeader from "@/components/SystemHeader";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = buildMetadata({
@@ -18,43 +19,12 @@ export const metadata: Metadata = buildMetadata({
 export default function DataCentresPage() {
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-slate-900 z-0">
-          <Image
-            src="/schematics/data-centre-v2.webp?v=4"
-            alt="HVAC and data centre cooling infrastructure"
-            fill
-            className="object-cover opacity-40"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-50/10 rounded-full mb-6 border border-emerald-500/20">
-              Industries / HVAC & Data Centres
-            </span>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-8 leading-[1.1]">
-              Uptime for <br />
-              <span className="text-emerald-400">Critical Cooling.</span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
-              In the data centre, temperature drift isn&apos;t an option. TES ensures
-              heat-rejection loops remain film-protected and deposit-free to maintain
-              aggressive PUE targets.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="shadow-xl shadow-emerald-900/40 hover:-translate-y-1">
-                <Link href="/contact">
-                  Engineering Enquiry
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Header */}
+      <SystemHeader
+        tag="Industries / HVAC & Data Centres"
+        title="Uptime for Critical Cooling."
+        description="Data centres and commercial cooling systems depend on reliable chiller and cooling-tower loops. TES is assessed for heat-rejection circuits where fouling control and stable heat transfer support efficiency and uptime goals."
+      />
 
       {/* Schematic & Problem Solving */}
       <section className="py-20 lg:py-32 border-b border-slate-100">
@@ -88,7 +58,7 @@ export default function DataCentresPage() {
             </div>
 
             <FadeIn delay={300}>
-              <div className="relative bg-slate-50 rounded-[2.5rem] p-8 border border-slate-100 shadow-inner">
+              <div className="relative bg-[#f7f7f4] rounded-[2.5rem] p-8 border border-slate-100 shadow-inner">
                 <div className="relative aspect-[16/10] rounded-xl overflow-hidden shadow-2xl border border-white">
                   <Image
                     src="/schematics/data-centre-v2.webp?v=4"
@@ -107,7 +77,7 @@ export default function DataCentresPage() {
       </section>
 
       {/* Benefits Grid */}
-      <section className="py-20 lg:py-32 bg-slate-50">
+      <section className="py-20 lg:py-32 bg-[#f7f7f4]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8">
             {[

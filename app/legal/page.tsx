@@ -14,15 +14,15 @@ export default function LegalPage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Header */}
-      <section className="border-b border-slate-200/70 bg-slate-50">
-        <div className="mx-auto max-w-4xl px-4 py-16 lg:py-20">
-          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+      <section className="border-b border-slate-200/70 bg-[#f7f7f4]">
+        <div className="mx-auto max-w-5xl px-4 pb-14 pt-24 sm:px-6 lg:pb-20 lg:pt-28 lg:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
             Corporate Governance
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Legal & Regulatory
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            Legal &amp; Regulatory
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
             Regulatory disclosures, terms of use, and technical disclaimers for Mexel Energy Sustain (Pty) Ltd.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function LegalPage() {
         <div className="mx-auto max-w-4xl px-4 py-12 lg:py-16">
           <FadeIn>
             <h2 className="text-xl font-bold text-slate-900">Corporate Information</h2>
-            <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-6">
+            <div className="mt-6 rounded-lg border border-slate-200 bg-[#f7f7f4] p-6">
               <dl className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">

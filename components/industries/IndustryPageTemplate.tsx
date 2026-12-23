@@ -204,7 +204,7 @@ function IndustryOverview({
           <FadeIn delay={300}>
             <div
               className={cn(
-                "relative rounded-[2rem] border border-slate-100 bg-slate-50 p-8 shadow-inner",
+                "relative rounded-[2rem] border border-slate-100 bg-[#f7f7f4] p-8 shadow-inner",
                 panelClassName,
               )}
             >
@@ -236,7 +236,7 @@ function IndustryOverview({
 
 function IndustryBenefits({
   benefits,
-  sectionClassName = "bg-slate-50 py-20 lg:py-32",
+  sectionClassName = "bg-[#f7f7f4] py-20 lg:py-32",
 }: IndustryBenefitsProps) {
   return (
     <section className={sectionClassName}>

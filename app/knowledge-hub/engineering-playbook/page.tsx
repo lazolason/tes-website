@@ -61,7 +61,7 @@ const sections = [
 export default function EngineeringPlaybookIndexPage() {
   return (
     <main className="min-h-screen bg-white">
-      <section className="border-b bg-gray-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-20">
           <PlaybookBreadcrumbs />
           <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700">
@@ -122,7 +122,7 @@ export default function EngineeringPlaybookIndexPage() {
       <section>
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
           <FadeIn>
-            <div className="rounded-lg border bg-gray-50 p-6 shadow-sm">
+            <div className="rounded-lg border bg-[#f7f7f4] p-6 shadow-sm">
               <h2 className="text-lg font-semibold text-gray-900">
                 Start with fundamentals before any intervention.
               </h2>

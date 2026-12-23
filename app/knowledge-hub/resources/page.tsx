@@ -1,6 +1,7 @@
 import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
+import SystemHeader from "@/components/SystemHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = buildMetadata({
@@ -14,30 +15,23 @@ export const metadata: Metadata = buildMetadata({
 export default function ResourcesPage() {
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="border-b bg-gray-50">
-        <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
-          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            Resources
-          </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-            Technical resources and documentation.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-gray-600">
-            Download technical documentation, white papers and case study reports
-            about TES, Mexel®432 and cooling-water efficiency solutions.
-          </p>
-          <p className="mt-4 text-sm text-gray-600">
+      {/* Header */}
+      <SystemHeader
+        tag="Resources"
+        title="Technical resources and documentation."
+        description="Download technical documentation, white papers and case study reports about TES, Mexel®432 and cooling-water efficiency solutions."
+        continuity={
+          <>
             Looking for structured guidance?{" "}
             <Link
               href="/knowledge-hub/engineering-playbook"
-              className="font-semibold text-emerald-700 hover:text-brand-900"
+              className="font-semibold text-emerald-700 underline-offset-4 hover:underline"
             >
               Open the TES Engineering Playbook →
             </Link>
-          </p>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* White papers & Technical docs */}
       <section className="border-b">
@@ -100,7 +94,7 @@ export default function ResourcesPage() {
             </FadeIn>
 
             <FadeIn delay={200}>
-              <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-6">
+              <div className="rounded-lg border border-dashed border-gray-300 bg-[#f7f7f4] p-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-200">
                   <svg
                     className="h-6 w-6 text-gray-400"
@@ -135,7 +129,7 @@ export default function ResourcesPage() {
             </FadeIn>
 
             <FadeIn delay={300}>
-              <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-6">
+              <div className="rounded-lg border border-dashed border-gray-300 bg-[#f7f7f4] p-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-200">
                   <svg
                     className="h-6 w-6 text-gray-400"
@@ -174,7 +168,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* Case study reports */}
-      <section className="border-b bg-gray-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
             Case study reports
@@ -326,7 +320,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* Engineering Tools */}
-      <section className="border-b bg-gray-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
             <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
@@ -373,7 +367,7 @@ export default function ResourcesPage() {
       <section>
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
-            <div className="flex flex-col gap-4 rounded-lg border bg-gray-50 p-6 shadow-sm md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 rounded-lg border bg-[#f7f7f4] p-6 shadow-sm md:flex-row md:items-center md:justify-between">
               <div>
                 <h2 className="text-lg font-semibold text-gray-900">
                   Need additional documentation?

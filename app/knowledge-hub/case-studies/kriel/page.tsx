@@ -39,25 +39,18 @@ export default function KrielCaseStudyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Header */}
-      <section className="bg-slate-900 text-white pt-24 pb-16 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20 bg-[url('/power-gen.webp')] bg-cover bg-center mix-blend-overlay"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Link href="/knowledge-hub/case-studies" className="text-brand-400 hover:text-white text-sm font-semibold mb-6 inline-flex items-center transition-colors">
+      <section className="border-b border-slate-200/70 bg-[#f7f7f4] pb-14 pt-24 lg:pb-20 lg:pt-28">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Link href="/knowledge-hub/case-studies" className="inline-flex items-center text-sm font-medium text-slate-500 transition-colors hover:text-emerald-700">
             &larr; Back to Case Studies
           </Link>
-          <div className="flex items-center space-x-3 mb-4">
-            <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-300 border border-emerald-500/30">
-              RT&amp;D Evidence
-            </span>
-            <span className="text-sm font-medium text-slate-400 uppercase tracking-widest">
-              May 2018
-            </span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6">
+          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+            RT&amp;D Evidence · May 2018
+          </p>
+          <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             Kriel Power Station: Unit 6 Condenser RT&amp;D Evidence
           </h1>
-          <p className="text-xl text-slate-300 leading-relaxed max-w-3xl">
+          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
             Prior Eskom RT&amp;D work documenting Mexel®432 application observations, including condenser cleanliness factor and Terminal Temperature Difference (TTD) changes during the treatment period.
           </p>
         </div>
@@ -66,7 +59,7 @@ export default function KrielCaseStudyPage() {
       <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-16">
         
         {/* Executive Summary */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-8 mb-16 shadow-sm">
+        <div className="bg-[#f7f7f4] border border-slate-200 rounded-xl p-8 mb-16 shadow-sm">
           <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Executive Summary</h2>
           <div className="grid sm:grid-cols-3 gap-8">
             <div>
@@ -115,7 +108,7 @@ export default function KrielCaseStudyPage() {
 
           <div className="my-10 overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
             <table className="min-w-full divide-y divide-slate-200 m-0">
-              <thead className="bg-slate-50">
+              <thead className="bg-[#f7f7f4]">
                 <tr>
                   <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Metric</th>
                   <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Before / Early Observation</th>
@@ -180,17 +173,22 @@ export default function KrielCaseStudyPage() {
         </div>
         
         {/* Call to Action Footer */}
-        <div className="mt-16 pt-10 border-t border-slate-200">
-          <div className="bg-slate-900 rounded-2xl p-8 sm:p-12 text-center">
-            <h3 className="text-2xl font-bold text-white mb-4">Validate this approach for your station</h3>
-            <p className="text-slate-300 mb-8 max-w-2xl mx-auto">
-              Our engineering team can review your current TTD and backpressure data to assess whether a structured baseline and monitored deployment is technically appropriate.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link href="/contact" className="inline-flex justify-center items-center rounded-lg bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 transition-colors">
-                Contact Engineering
-              </Link>
+        <div className="mt-16 border-t border-slate-200 pt-10">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <h3 className="text-2xl font-semibold tracking-tight text-slate-900">
+                Validate this approach for your station
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                Our engineering team can review your current TTD and backpressure data to assess whether a structured baseline and monitored deployment is technically appropriate.
+              </p>
             </div>
+            <Link
+              href="/contact"
+              className="inline-flex h-12 shrink-0 items-center justify-center rounded-lg bg-slate-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+            >
+              Contact Engineering
+            </Link>
           </div>
         </div>
 

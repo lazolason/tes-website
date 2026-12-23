@@ -2,32 +2,30 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-white px-4">
-      <div className="absolute inset-0 bg-[url('/power-gen.webp')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/90 to-transparent"></div>
-      
-      <div className="relative z-10 text-center max-w-2xl">
-        <p className="text-emerald-400 font-bold tracking-widest uppercase text-sm mb-4">Error 404</p>
-        <h1 className="text-5xl sm:text-7xl font-bold tracking-tight mb-6">
-          System Not Found
-        </h1>
-        <p className="text-xl text-slate-300 mb-10 leading-relaxed">
-          The requested page, document, or resource could not be located in our system. It may have been moved, renamed, or is temporarily unavailable.
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center px-8 py-3 rounded-md bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-900"
-          >
-            Return to Dashboard
-          </Link>
-          <Link
-            href="/knowledge-hub"
-            className="inline-flex items-center justify-center px-8 py-3 rounded-md bg-transparent border border-slate-600 text-white font-semibold hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-900"
-          >
-            Search Knowledge Hub
-          </Link>
-        </div>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f4] px-4 pb-16 pt-28 text-center">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+        Error 404
+      </p>
+      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+        Page not found
+      </h1>
+      <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
+        The requested page, document, or resource could not be located. It may have
+        been moved, renamed, or is temporarily unavailable.
+      </p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Link
+          href="/"
+          className="inline-flex h-12 items-center justify-center rounded-lg bg-slate-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+        >
+          Return to Home
+        </Link>
+        <Link
+          href="/knowledge-hub"
+          className="inline-flex h-12 items-center justify-center rounded-lg border border-slate-300 px-6 text-sm font-semibold text-slate-900 transition-colors hover:bg-white"
+        >
+          Search Knowledge Hub
+        </Link>
       </div>
     </main>
   );

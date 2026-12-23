@@ -5,6 +5,7 @@ import FadeIn from "@/components/FadeIn";
 import type { Metadata } from "next";
 import { ArrowRightIcon } from "@/components/icons/NavIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
+import SystemHeader from "@/components/SystemHeader";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = buildMetadata({
@@ -18,48 +19,20 @@ export const metadata: Metadata = buildMetadata({
 export default function PowerEnergyPage() {
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-slate-900 z-0">
-          <Image
-            src="/power-energy-v2.webp?v=4"
-            alt="Power generation facility"
-            fill
-            className="object-cover opacity-40"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 rounded-full mb-6 border border-emerald-500/20">
-              Industries / Power & Energy
-            </span>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-8 leading-[1.1]">
-              Verification for <br />
-              <span className="text-emerald-400">Large-Scale Cold Ends.</span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
-              Wet-cooled power stations are where TES was born. We bridge the gap
-              between complex chemistry and station-ready performance metrics
-              to evaluate MW capacity losses linked to condenser fouling.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="shadow-xl shadow-emerald-900/40 hover:-translate-y-1">
-                <Link href="/contact">
-                  Engineering Enquiry
-                </Link>
-              </Button>
-              <Link
-                href="/knowledge-hub/case-studies/kriel"
-                className="rounded-xl bg-white/10 backdrop-blur-md px-8 py-4 text-sm font-bold text-white border border-white/20 transition-all hover:bg-white/20"
-              >
-                View Kriel Case Study
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Header */}
+      <SystemHeader
+        tag="Industries / Power & Energy"
+        title="Verification for Large-Scale Cold Ends."
+        description="Wet-cooled power stations are where TES was born. We connect cooling-water chemistry with station-ready performance metrics to assess condenser fouling and its effect on thermal performance."
+        continuity={
+          <Link
+            href="/knowledge-hub/case-studies/kriel"
+            className="font-semibold text-emerald-700 underline-offset-4 hover:underline"
+          >
+            View the Kriel RT&amp;D case study →
+          </Link>
+        }
+      />
 
       {/* Schematic & Technical Deep-Dive */}
       <section className="py-20 lg:py-32 border-b border-slate-100">
@@ -93,7 +66,7 @@ export default function PowerEnergyPage() {
             </div>
 
             <FadeIn delay={300}>
-              <div className="relative bg-slate-50 rounded-[2rem] p-8 border border-slate-100 shadow-inner">
+              <div className="relative bg-[#f7f7f4] rounded-[2rem] p-8 border border-slate-100 shadow-inner">
                 <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl border border-white">
                   <Image
                     src="/power-energy-v2.webp?v=4"

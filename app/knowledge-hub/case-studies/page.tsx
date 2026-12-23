@@ -1,6 +1,7 @@
 import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
+import SystemHeader from "@/components/SystemHeader";
 import type { Metadata } from "next";
 
 const caseStudiesSocialImage = {
@@ -22,31 +23,12 @@ export const metadata: Metadata = buildMetadata({
 export default function CaseStudiesPage() {
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-900 pt-24 pb-20 text-white">
-        <div className="absolute inset-0 bg-[url('/power-gen.webp')] bg-cover bg-center opacity-20" />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900/90 to-transparent" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4">
-            Case Studies
-          </p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 max-w-3xl leading-[1.1]">
-            TES in practice: evidence from the field.
-          </h1>
-          <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mb-6">
-            These case studies document where TES and Mexel®432 have been applied,
-            what was measured and what results were observed. They are written to
-            give station engineers and decision-makers a clear, honest picture of
-            what TES can deliver — and what it cannot.
-          </p>
-          <p className="text-lg text-slate-400 leading-relaxed max-w-2xl">
-            Each case study follows a consistent structure: baseline conditions,
-            intervention approach, observed results and lessons learned. Where
-            independent verification was conducted, we include the referee&apos;s
-            conclusions.
-          </p>
-        </div>
-      </section>
+      {/* Header */}
+      <SystemHeader
+        tag="Case Studies"
+        title="TES in practice: evidence from the field."
+        description="These case studies document where TES and Mexel®432 have been applied, what was measured and what results were observed, with a clear picture of what TES can deliver and what it cannot. Each follows the same structure: baseline conditions, intervention approach, observed results and lessons learned. Where independent verification was conducted, referee conclusions are included."
+      />
 
       {/* What you'll find in these case studies */}
       <section className="border-b">
@@ -126,7 +108,7 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* South Africa case studies */}
-      <section className="border-b bg-gray-50">
+      <section className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
             South Africa
@@ -185,7 +167,7 @@ export default function CaseStudiesPage() {
             </FadeIn>
 
             <FadeIn delay={100}>
-              <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-6">
+              <div className="rounded-lg border border-dashed border-gray-300 bg-[#f7f7f4] p-6">
                 <div className="flex items-start justify-between">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -346,7 +328,7 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gray-50">
+      <section className="bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
             <div className="rounded-lg border bg-white p-8 shadow-sm">

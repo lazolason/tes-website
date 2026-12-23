@@ -2,7 +2,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Metadata } from 'next';
 import Link from 'next/link';
 import FadeIn from '@/components/FadeIn';
-import type { IconProps } from '@/types';
+import SystemHeader from '@/components/SystemHeader';
 
 const knowledgeHubSocialImage = {
   url: "/og/knowledge-hub.png",
@@ -20,31 +20,6 @@ export const metadata: Metadata = buildMetadata({
   image: knowledgeHubSocialImage,
 });
 
-// Icons for quick navigation
-const Icons = {
-  Methodology: (props: IconProps) => (
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} {...props}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-    </svg>
-  ),
-  FAQ: (props: IconProps) => (
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} {...props}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
-    </svg>
-  ),
-  Evidence: (props: IconProps) => (
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} {...props}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
-    </svg>
-  ),
-  Advanced: (props: IconProps) => (
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} {...props}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-    </svg>
-  ),
-};
-
 // Reusable Checkmark Icon Component
 const CheckIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 20 20">
@@ -55,85 +30,61 @@ const CheckIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
 export default function KnowledgeHubPage() {
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-900 pt-24 pb-20 text-white">
-        <div className="absolute inset-0 bg-[url('/power-gen.webp')] bg-cover bg-center opacity-20" />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900/90 to-transparent" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4">
-            Knowledge Hub
-          </p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 max-w-3xl leading-[1.1]">
-            TES Knowledge Base
-          </h1>
-          <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">
-            A central reference for engineers, chemistry teams, operations staff, and station
-            leadership evaluating the Thermal Efficiency Solution (TES) for wet-cooled units.
-            This hub explains the method, data requirements, and evidence used to
-            review TES performance.
-          </p>
-        </div>
-      </section>
+      {/* Header */}
+      <SystemHeader
+        tag="Knowledge Hub"
+        title="TES Knowledge Base"
+        description="A central reference for engineers, chemistry teams, operations staff, and station leadership evaluating the Thermal Efficiency Solution (TES) for wet-cooled units. This hub explains the method, data requirements, and evidence used to review TES performance."
+      />
 
       {/* Featured Playbook */}
-      <section className="border-b bg-gradient-slate">
-        <div className="mx-auto max-w-6xl px-4 py-10">
-          <FadeIn>
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                <div className="flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600">
-                    New
-                  </p>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
-                    TES Engineering Playbook
-                  </h2>
-                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                    A structured, engineering-first guide covering fundamentals, readiness,
-                    troubleshooting, and compliance. Built for structured technical evaluation.
-                  </p>
-                </div>
-                <Link
-                  href="/knowledge-hub/engineering-playbook"
-                  className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
-                >
-                  Open playbook
-                </Link>
-              </div>
-            </div>
-          </FadeIn>
+      <section className="border-b border-slate-200/70 bg-white">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+              Engineering Playbook
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+              TES Engineering Playbook
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600">
+              A structured, engineering-first guide covering fundamentals, readiness,
+              troubleshooting, and compliance. Built for structured technical evaluation.
+            </p>
+          </div>
+          <Link
+            href="/knowledge-hub/engineering-playbook"
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+          >
+            Open playbook
+          </Link>
         </div>
       </section>
 
       {/* Quick Navigation */}
-      <section className="border-b">
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+      <section className="border-b border-slate-200/70 bg-white">
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+          <nav aria-label="On this page" className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-slate-600">
             {[
-              { href: "#methodology", label: "Methodology", icon: Icons.Methodology },
-              { href: "#faq", label: "Engineer FAQ", icon: Icons.FAQ },
-              { href: "#evidence", label: "Evidence Library", icon: Icons.Evidence },
-              { href: "#advanced", label: "Advanced Sections", icon: Icons.Advanced },
+              { href: "#methodology", label: "Methodology" },
+              { href: "#faq", label: "Engineer FAQ" },
+              { href: "#evidence", label: "Standards & Evidence" },
+              { href: "#advanced", label: "Advanced Guidance" },
             ].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-5 text-center transition-all duration-200 hover:border-emerald-300 hover:shadow-lg hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                className="text-slate-600 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition-all duration-200 group-hover:bg-emerald-600 group-hover:text-white group-hover:scale-110">
-                  <item.icon className="h-6 w-6" />
-                </div>
-                <div className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                  {item.label}
-                </div>
+                {item.label}
               </Link>
             ))}
-          </div>
+          </nav>
         </div>
       </section>
 
       {/* A. TES Methodology */}
-      <section id="methodology" className="border-b bg-slate-50">
+      <section id="methodology" className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <FadeIn>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -405,7 +356,7 @@ export default function KnowledgeHubPage() {
       </section>
 
       {/* C. Standards & Evidence */}
-      <section id="evidence" className="border-b bg-slate-50">
+      <section id="evidence" className="border-b bg-[#f7f7f4]">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
             <div className="flex-1">
@@ -448,33 +399,33 @@ export default function KnowledgeHubPage() {
 
             <div className="lg:w-1/3">
               <FadeIn delay={200}>
-                <div className="rounded-xl bg-slate-900 p-6 text-white shadow-lg">
-                  <h3 className="font-semibold text-lg text-emerald-400 mb-4">
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
+                  <h3 className="text-lg font-semibold text-slate-900">
                     Evidence Library
                   </h3>
-                  <p className="text-sm text-slate-300 mb-6">
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
                     Request access to our detailed compliance documentation.
                   </p>
-                  <ul className="space-y-4 text-sm">
+                  <ul className="mt-5 space-y-3 text-sm text-slate-700">
                     <li className="flex items-start gap-3">
-                      <div className="mt-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500 flex-shrink-0"></div>
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                       <span>Verification Protocol (Tutuka/Kriel)</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <div className="mt-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500 flex-shrink-0"></div>
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                       <span>Eskom/WRC-related technical references where available</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <div className="mt-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500 flex-shrink-0"></div>
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                       <span>SDS/TDS and toxicology documents</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <div className="mt-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500 flex-shrink-0"></div>
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                       <span>Corrosion Inhibition Studies</span>
                     </li>
                   </ul>
-                  <div className="mt-8 pt-6 border-t border-slate-700">
-                    <Link href="/contact" className="text-sm font-bold text-white hover:text-emerald-400 flex items-center gap-2">
+                  <div className="mt-6 border-t border-slate-200 pt-5">
+                    <Link href="/contact" className="flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-emerald-700">
                       Request access <span aria-hidden="true">&rarr;</span>
                     </Link>
                   </div>
@@ -499,7 +450,7 @@ export default function KnowledgeHubPage() {
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <FadeIn delay={100}>
-              <div className="p-6 rounded-lg bg-slate-50 border border-slate-100 h-full">
+              <div className="p-6 rounded-lg bg-[#f7f7f4] border border-slate-100 h-full">
                 <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center mb-4 text-emerald-600">
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
@@ -514,7 +465,7 @@ export default function KnowledgeHubPage() {
               </div>
             </FadeIn>
             <FadeIn delay={200}>
-              <div className="p-6 rounded-lg bg-slate-50 border border-slate-100 h-full">
+              <div className="p-6 rounded-lg bg-[#f7f7f4] border border-slate-100 h-full">
                 <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mb-4 text-blue-600">
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
@@ -529,7 +480,7 @@ export default function KnowledgeHubPage() {
               </div>
             </FadeIn>
             <FadeIn delay={300}>
-              <div className="p-6 rounded-lg bg-slate-50 border border-slate-100 h-full">
+              <div className="p-6 rounded-lg bg-[#f7f7f4] border border-slate-100 h-full">
                 <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center mb-4 text-amber-600">
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -547,49 +498,35 @@ export default function KnowledgeHubPage() {
         </div>
       </section>
 
-      {/* Enhanced CTA */}
-      <section className="bg-gradient-emerald">
-        <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
-          <FadeIn>
-            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-50 rounded-full -mr-32 -mt-32 opacity-50"></div>
-              <div className="relative flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
-                      <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                      </svg>
-                    </div>
-                    <h2 className="text-base font-semibold text-slate-900">
-                      Ready to explore TES for your operation?
-                    </h2>
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
-                    Whether you&apos;re evaluating TES for a power station unit, industrial cooling system,
-                    or process application, we&apos;re here to answer your questions and discuss pilot readiness.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 text-sm flex-shrink-0">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-6 py-3 font-semibold text-white shadow-sm transition-all hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 cta-pulse"
-                  >
-                    Get in touch
-                  </Link>
-                  <Link
-                    href="/knowledge-hub/case-studies"
-                    className="inline-flex items-center justify-center gap-1 font-semibold text-emerald-700 transition-colors hover:text-emerald-900"
-                  >
-                    View case studies
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </FadeIn>
+      {/* CTA */}
+      <section className="border-t border-slate-200/70 bg-[#f7f7f4]">
+        <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8 lg:py-20">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+              Next step
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              Ready to explore TES for your operation?
+            </h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Whether you&apos;re evaluating TES for a power station unit, industrial cooling system,
+              or process application, we&apos;re here to answer your questions and discuss pilot readiness.
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <Link
+              href="/contact"
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-slate-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+            >
+              Get in touch
+            </Link>
+            <Link
+              href="/knowledge-hub/case-studies"
+              className="text-sm font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline"
+            >
+              View case studies →
+            </Link>
+          </div>
         </div>
       </section>
     </main>

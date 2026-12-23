@@ -145,6 +145,14 @@ async function runNavigationAndContactSmoke() {
       homepage.includes("Request Technical Audit"),
       "Homepage CTA is missing",
     );
+    assert(
+      !/Eskom|Kriel/i.test(homepage),
+      "Homepage should not mention Eskom or Kriel",
+    );
+    assert(
+      !homepage.includes("Start Enquiry"),
+      "Homepage should not include the floating Start Enquiry CTA",
+    );
 
     log("smoke", "Checking contact page content");
     const contactPage = await (await fetch(`${baseUrl}/contact/`)).text();

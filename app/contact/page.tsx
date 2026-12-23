@@ -187,8 +187,6 @@ export default function ContactPage() {
         title="Start an Engineering Enquiry."
         description="We scope requests against condenser indicators (TR, TTD, vacuum) and a baseline → review method to confirm fit."
         continuity="Start a technical conversation aligned to measured outcomes."
-        currentLabel="Contact"
-        activeSteps={[3]}
       />
 
       {/* Contact details + form */}
@@ -407,7 +405,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {status === "submitting" ? (
                         <>
@@ -463,7 +461,7 @@ export default function ContactPage() {
                 Contact information
               </h2>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800">
+              <div className="rounded-lg border border-slate-200 bg-[#f7f7f4] p-4 text-sm text-slate-800">
                 <p className="font-semibold text-slate-900">Mexel Energy Sustain (Pty) Ltd</p>
 
                 {/* MOBILE */}

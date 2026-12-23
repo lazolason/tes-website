@@ -138,44 +138,40 @@ export default function TechnicalDosingSpec() {
 
 
     return (
-        <section className="py-24 bg-slate-900 border-t border-slate-800" id="dosing-tech">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="border-t border-slate-200/70 bg-white py-16 lg:py-24" id="dosing-tech">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
                 {/* Section Header */}
-                <div className="max-w-3xl mb-16">
-                    <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl mb-4">
+                <div className="mb-10 max-w-2xl">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+                        Dosing hardware
+                    </p>
+                    <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
                         Automated Dosing Hardware.
                     </h2>
-                    <p className="text-lg text-slate-400">
-                        Precision control is the difference between &quot;chemical dumping&quot; and engineering.
+                    <p className="mt-4 text-base leading-7 text-slate-600">
                         Our skid-mounted systems use logged dosing events and configurable controls,
                         reducing unnecessary chemical use while keeping performance claims tied to site data.
                     </p>
                 </div>
 
-                <div className="grid min-w-0 gap-16 lg:grid-cols-2 items-start">
+                <div className="grid min-w-0 items-start gap-10 lg:grid-cols-2">
 
                     {/* LEFT: The Hardware Visuals */}
                     <FadeIn className="min-w-0">
-                        <div className="min-w-0 space-y-6">
+                        <div className="min-w-0 space-y-5">
                             {/* Primary Image: Controller Internals */}
-                            <div className="relative min-w-0 overflow-hidden rounded-2xl border border-slate-700 bg-slate-800/50 shadow-2xl group">
-                                <div className="aspect-[4/3] relative">
+                            <div className="relative min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-[#f7f7f4] group">
+                                <div className="relative aspect-[4/3]">
                                     <Image
                                         src="/dosing-controller-internal.jpg"
                                         alt="Mexel IoT Controller Internals"
                                         fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                        className="object-cover"
                                     />
-                                    {/* Technical Overlay Badges */}
-                                    <div className="absolute bottom-4 left-4 right-4 flex gap-2">
-                                        <div className="max-w-full truncate px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md rounded-full text-xs font-mono text-emerald-400">
-                                            RPI_4B_CORE :: SQL_LOGGING
-                                        </div>
-                                    </div>
                                 </div>
-                                <div className="p-6 border-t border-slate-700">
-                                    <h3 className="text-white font-bold text-lg mb-2">Smart Controller Architecture</h3>
+                                <div className="border-t border-slate-200 p-6">
+                                    <h3 className="mb-3 text-lg font-semibold text-slate-900">Smart Controller Architecture</h3>
                                     <ul className="space-y-2">
                                         {[
                                             "Raspberry Pi 4B + Arduino MKR WiFi logic",
@@ -183,8 +179,8 @@ export default function TechnicalDosingSpec() {
                                             "Integrated GSM Router for remote telemetry",
                                             "Ultrasonic Level Sensors (Auto-cutoff protection)"
                                         ].map((item, i) => (
-                                            <li key={i} className="flex items-start gap-2 text-sm text-slate-300">
-                                                <span className="text-emerald-500 mt-1">✔</span> {item}
+                                            <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
+                                                <span className="mt-0.5 text-emerald-700">•</span> {item}
                                             </li>
                                         ))}
                                     </ul>
@@ -192,27 +188,26 @@ export default function TechnicalDosingSpec() {
                             </div>
 
                             {/* Secondary Image: Site Context */}
-                            <div className="relative rounded-xl border border-slate-700 bg-slate-800/50 overflow-hidden h-48">
+                            <div className="relative h-44 overflow-hidden rounded-xl border border-slate-200">
                                 <Image
                                     src="/dosing-site-setup.jpg"
                                     alt="Site Installation with IBC Tanks"
                                     fill
                                     className="object-cover"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-4">
-                                    <p className="text-xs font-mono text-emerald-300">SITE_DEPLOYMENT :: DUAL_IBC_CONFIGURATION</p>
+                                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-slate-950/70 to-transparent p-4">
+                                    <p className="text-xs font-medium text-white">Site installation with IBC tanks</p>
                                 </div>
                             </div>
                         </div>
                     </FadeIn>
 
-                    {/* RIGHT: The Live Simulator (Graph) */}
+                    {/* RIGHT: Illustrative dosing visual */}
                     <FadeIn delay={0.2} className="min-w-0">
-                        <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950 p-5 shadow-inner ring-1 ring-slate-800 sm:p-8">
-
+                        <div className="min-w-0 rounded-xl border border-slate-200 bg-[#f7f7f4] p-5 sm:p-8">
 
                             {/* Visual Digital Twin Container */}
-                            <div className="h-[400px] w-full relative">
+                            <div className="relative h-[400px] w-full">
                                 <VisualDosingUnit
                                     currentPPM={currentPPM}
                                     targetPPM={targetPPM}
@@ -221,7 +216,7 @@ export default function TechnicalDosingSpec() {
                                 />
                             </div>
 
-                            <div className="mt-6 flex flex-col gap-4 border-t border-slate-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
                                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                                     <Button
                                         variant="default"
@@ -231,16 +226,14 @@ export default function TechnicalDosingSpec() {
                                         aria-label="Run guided dosing simulation demonstration"
                                         aria-live="polite"
                                         aria-busy={isGuided}
-                                        className="bg-emerald-600 hover:bg-emerald-700 text-white border-none shadow-[0_0_15px_rgba(16,185,129,0.4)]"
                                     >
                                         {isGuided ? "Simulation Running..." : "Run Guided Simulation"}
                                     </Button>
-                                    <div className="h-6 w-px bg-slate-800"></div>
                                     <div className="flex flex-wrap items-center gap-3">
-                                        <div className="text-xs uppercase tracking-wider text-slate-500">Pump Status:</div>
-                                        <div className={`px-3 py-1 rounded-full text-xs font-bold border ${pumpStatus === "INJECTING"
-                                            ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-400 animate-pulse"
-                                            : "bg-slate-800 border-slate-700 text-slate-500"
+                                        <div className="text-xs font-medium uppercase tracking-wider text-slate-500">Pump status:</div>
+                                        <div className={`rounded-full border px-3 py-1 text-xs font-semibold ${pumpStatus === "INJECTING"
+                                            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                                            : "border-slate-200 bg-white text-slate-600"
                                             }`}>
                                             {pumpStatus}
                                         </div>
