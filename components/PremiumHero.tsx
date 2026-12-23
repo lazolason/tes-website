@@ -108,7 +108,7 @@ export default function PremiumHero() {
                                 </div>
                                 <div>
                                     <div className="text-xs font-bold text-white uppercase tracking-wider">Traceability</div>
-                                    <div className="text-xs text-slate-400 mt-1">Live Performance Data</div>
+                                    <div className="text-xs text-slate-400 mt-1">Performance Review</div>
                                 </div>
                             </div>
                         </div>

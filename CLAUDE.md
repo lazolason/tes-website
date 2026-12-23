@@ -26,7 +26,7 @@ Node.js 20 or newer. Use `npm ci` when a lockfile install is needed; `package-lo
 
 ### Routing and pages
 
-App Router in `app/`. Main routes: `/`, `/mexel432/`, `/tes/`, `/products/`, `/applications/`, `/industries/` (with power-energy, mining, hvac-data-centers), `/knowledge-hub/` (with engineering-playbook pages, case studies and resources), `/company-profile/` (React page styled with scoped CSS in `app/company-profile/company-profile.css`), `/contact/`, `/about/`, `/legal/`.
+App Router in `app/`. Main routes: `/`, `/mexel432/`, `/tes/`, `/applications/`, `/industries/` (with power-energy, mining, hvac-data-centers), `/knowledge-hub/` (with engineering-playbook pages, case studies and resources), `/company-profile/` (React page styled with scoped CSS in `app/company-profile/company-profile.css`), `/contact/`, `/about/`, `/legal/`.
 
 ### Layout
 

@@ -45,14 +45,6 @@ export default function LegalPage() {
                 </div>
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Registration Number
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-slate-900">
-                    [Insert Reg Number]
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                     VAT Number
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-slate-900">
@@ -80,7 +72,7 @@ export default function LegalPage() {
             <h2 className="text-xl font-bold text-slate-900">Technical Disclaimer</h2>
             <div className="mt-6 space-y-4 text-sm text-slate-600 leading-relaxed">
               <p>
-                <strong>Performance Data:</strong> All performance metrics, graphs, and case study data presented on this website (including TR, TTD, and Vacuum improvement figures) are derived from specific historical interventions. These figures are illustrative of the potential technical impact of the TES system.
+                <strong>Performance Data:</strong> Case studies describe the historical interventions cited on their pages. Demonstration charts use illustrative values; they are not live plant readings, verified results or performance forecasts. Any proposed application requires review against the site&apos;s operating conditions and measured baseline.
               </p>
               <p>
                 <strong>Site Specificity:</strong> Cooling water systems vary significantly in design, operating context, and water quality. Mexel Energy Sustain does not guarantee identical results for every application. Definitive performance guarantees are only provided following a verified Baseline Study and the signing of a formal Performance Contract.

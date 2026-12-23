@@ -70,7 +70,9 @@ export default function ModernProcess() {
                         <FadeIn>
                             <div className="relative mx-auto aspect-square w-full max-w-[500px]">
                                 {/* Circular visualization */}
-                                <div className="absolute inset-0 rounded-full border-2 border-dashed border-slate-200 animate-[spin_60s_linear_infinite]" />
+                                <div className="absolute inset-0 overflow-hidden rounded-full" aria-hidden="true">
+                                    <div className="absolute inset-0 rounded-full border-2 border-dashed border-slate-200 animate-[spin_60s_linear_infinite]" />
+                                </div>
 
                                 {/* Center visual */}
                                 <div className="absolute inset-8 rounded-full bg-slate-50 flex items-center justify-center overflow-hidden border border-slate-100 shadow-inner">

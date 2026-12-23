@@ -175,29 +175,14 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Log the submission
-    logger.info('Contact form submission received', {
-      email: data.email,
-      topic: data.topic || 'General',
-      interest: data.interest || 'General',
-      hasOrganisation: !!data.organisation,
-      hasDescription: !!data.description,
-    });
-
-    // TODO: Integrate with email service
-    // Example with Resend:
-    // const resend = new Resend(process.env.RESEND_API_KEY);
-    // await resend.emails.send({
-    //   from: 'TES Website <noreply@mexelenergysustain.com>',
-    //   to: 'lazola@mexelenergysustain.com',
-    //   subject: `TES Enquiry: ${data.interest || 'General'}`,
-    //   html: `<p><strong>Name:</strong> ${data.name}</p>...`
-    // });
-
-    return NextResponse.json({
-      success: true,
-      message: "Thank you for your enquiry. We will respond within 1-2 business days.",
-    });
+    // Local development has no mail transport. Never report delivery success.
+    return NextResponse.json(
+      {
+        success: false,
+        errors: ["Email delivery is not configured in local development. Your enquiry was not sent. Please email info@mexelenergysustain.com directly."],
+      },
+      { status: 501 }
+    );
   } catch (error) {
     logger.error("Contact form submission failed", error);
     return NextResponse.json(

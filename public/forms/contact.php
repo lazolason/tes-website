@@ -107,7 +107,7 @@ function getRecaptchaSecret(): string
         return $envSecret;
     }
 
-    $configPath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'contact-form-config.php';
+    $configPath = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'contact-form-config.php';
     if (!is_file($configPath)) {
         return '';
     }
@@ -141,7 +141,7 @@ function withinRateLimit(int $maxAttempts, int $windowSeconds): bool
 {
     $clientIp = getClientIp();
     if ($clientIp === '') {
-        return true;
+        return false;
     }
 
     $rateLimitFile = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR)
@@ -171,9 +171,8 @@ function withinRateLimit(int $maxAttempts, int $windowSeconds): bool
     }
 
     $attempts[] = $now;
-    @file_put_contents($rateLimitFile, json_encode($attempts), LOCK_EX);
-
-    return true;
+    // Do not silently disable the limiter when its storage is unavailable.
+    return @file_put_contents($rateLimitFile, json_encode($attempts), LOCK_EX) !== false;
 }
 
 function verifyRecaptchaToken(string $secret, string $responseToken, string $clientIp): array

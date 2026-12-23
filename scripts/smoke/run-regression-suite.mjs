@@ -177,10 +177,14 @@ async function runNavigationAndContactSmoke() {
       }),
     });
     const validPayload = await validResponse.json();
-    assert(validResponse.ok, "Valid contact submission failed");
     assert(
-      validPayload.success === true,
-      "Valid contact payload was not accepted",
+      validResponse.status === 501,
+      "Local contact submission must report unavailable email delivery",
+    );
+    assert(
+      validPayload.success === false &&
+        validPayload.errors?.[0]?.includes("not sent"),
+      "Local contact endpoint falsely reported delivery success",
     );
 
     log("smoke", "Submitting invalid contact payload");
@@ -280,12 +284,12 @@ async function runBuildExportVerification() {
     "Exported contact form still posts to /api/contact",
   );
 
-  const [robots, sitemap, homePage, productsPage, krielPage] =
+  const [robots, sitemap, homePage, mexelPage, krielPage, htaccess] =
     await Promise.all([
       readText(path.join(exportDir, "robots.txt")),
       readText(path.join(exportDir, "sitemap.xml")),
       readText(path.join(exportDir, "index.html")),
-      readText(path.join(exportDir, "products", "index.html")),
+      readText(path.join(exportDir, "mexel432", "index.html")),
       readText(
         path.join(
           exportDir,
@@ -295,6 +299,7 @@ async function runBuildExportVerification() {
           "index.html",
         ),
       ),
+      readText(path.join(exportDir, ".htaccess")),
     ]);
 
   assert(
@@ -328,15 +333,40 @@ async function runBuildExportVerification() {
     "Homepage canonical URL is missing",
   );
   assert(
-    productsPage.includes(
-      'rel="canonical" href="https://mexelenergysustain.com/products/"',
+    mexelPage.includes(
+      'rel="canonical" href="https://mexelenergysustain.com/mexel432/"',
     ),
-    "Products canonical URL is missing",
+    "Mexel 432 canonical URL is missing",
   );
   assert(
-    productsPage.includes('property="og:image" content="https://mexelenergysustain.com/og/mexel432.png"'),
-    "Products Open Graph image is missing",
+    mexelPage.includes('property="og:image" content="https://mexelenergysustain.com/og/mexel432.png"'),
+    "Mexel 432 Open Graph image is missing",
   );
+  assert(
+    !sitemap.includes("https://mexelenergysustain.com/products/"),
+    "sitemap.xml should not include consolidated /products/ route",
+  );
+  assert(
+    !sitemap.includes("https://mexelenergysustain.com/knowledge-hub/advanced-engineering/"),
+    "sitemap.xml should not include consolidated advanced-engineering route",
+  );
+  assert(
+    htaccess.includes("RewriteRule ^products/?("),
+    ".htaccess is missing the /products/ redirect",
+  );
+  assert(
+    htaccess.includes("RewriteRule ^knowledge-hub/advanced-engineering/?("),
+    ".htaccess is missing the advanced-engineering redirect",
+  );
+  for (const stale of ["products", "knowledge-hub/advanced-engineering"]) {
+    let exists = true;
+    try {
+      await fs.access(path.join(exportDir, stale, "index.html"));
+    } catch {
+      exists = false;
+    }
+    assert(!exists, `Consolidated page ${stale} should not be exported`);
+  }
   assert(
     krielPage.includes(
       'rel="canonical" href="https://mexelenergysustain.com/knowledge-hub/case-studies/kriel/"',

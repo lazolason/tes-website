@@ -31,6 +31,12 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Consolidated routes: /products and /knowledge-hub/advanced-engineering
+  # were near-duplicates of /mexel432 and the Engineering Playbook respectively.
+  # Permanently redirect both (and their trailing-slash variants) to preserve SEO.
+  RewriteRule ^products/?(index\.html)?$ /mexel432/ [L,R=301]
+  RewriteRule ^knowledge-hub/advanced-engineering/?(index\.html)?$ /knowledge-hub/engineering-playbook/ [L,R=301]
+
   # Next.js static export uses */index.txt as internal App Router flight data.
   # If a browser lands on that URL directly, send it back to the page URL while
   # still allowing real RSC fetches through via the RSC request header.
