@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
@@ -6,16 +7,13 @@ import { ArrowRightIcon } from "@/components/icons/NavIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "HVAC & Data Centres | Industries",
-  description:
-    "TES and Mexel®432 for HVAC and data centres: efficient cooling-water treatment, reduced PUE, and reliable thermal management for critical infrastructure.",
-  openGraph: {
-    title: "HVAC & Data Centre Solutions | Mexel Energy Sustain",
-    description:
-      "Cooling-water treatment for commercial HVAC, hyperscale, colocation and enterprise data centres.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "HVAC & Data Centres | Mexel Energy Sustain",
+  description: "TES and Mexel®432 for HVAC and data centres: efficient cooling-water treatment, reduced PUE and reliable thermal management for critical infrastructure.",
+  path: "/industries/hvac-data-centers/",
+  socialTitle: "HVAC & Data Centre Solutions | Mexel Energy Sustain",
+  socialDescription: "Cooling-water treatment for commercial HVAC, hyperscale, colocation and enterprise data centres.",
+});
 
 export default function DataCentresPage() {
   return (

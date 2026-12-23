@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
 import CoolingSchematic from "@/components/CoolingSchematic";
@@ -5,16 +6,13 @@ import PlaybookBreadcrumbs from "@/components/PlaybookBreadcrumbs";
 import PlaybookNavigation from "@/components/PlaybookNavigation";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Fundamentals | Engineering Playbook",
-  description:
-    "TES fundamentals: fouling physics, film formation, and operational baselines that stabilise condenser performance.",
-  openGraph: {
-    title: "Fundamentals | Engineering Playbook",
-    description:
-      "Fouling physics, film formation, and operational baselines that stabilise condenser performance.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Fundamentals | TES Engineering Playbook",
+  description: "TES fundamentals: fouling physics, film formation, and operational baselines that stabilise condenser performance.",
+  path: "/knowledge-hub/engineering-playbook/fundamentals/",
+  socialTitle: "Fundamentals | Engineering Playbook",
+  socialDescription: "Fouling physics, film formation, and operational baselines that stabilise condenser performance.",
+});
 
 export default function FundamentalsPage() {
   return (
@@ -22,7 +20,7 @@ export default function FundamentalsPage() {
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-20">
           <PlaybookBreadcrumbs />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700">
             Fundamentals
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">

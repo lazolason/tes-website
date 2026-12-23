@@ -26,6 +26,10 @@ const config: Config = {
         '22': '5.5rem',
       },
       colors: {
+        // Darker emerald-600 so white text and small emerald labels meet WCAG AA.
+        emerald: {
+          600: '#047857',
+        },
         brand: {
           50: '#f0fef4',
           100: '#dcfce7',

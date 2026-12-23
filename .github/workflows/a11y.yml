@@ -1,0 +1,36 @@
+name: "CI - Accessibility (pa11y + axe)"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build static export
+        run: npm run build
+      - name: Start preview server
+        run: |
+          PREVIEW_PORT=3301 npm run preview:export:serve > /tmp/preview.log 2>&1 &
+          n=0
+          until curl -sSf http://127.0.0.1:3301/ >/dev/null || [ $n -ge 30 ]; do
+            n=$((n+1))
+            sleep 1
+          done
+          cat /tmp/preview.log
+      - name: Run pa11y-ci (axe, WCAG2AA)
+        run: npx --yes pa11y-ci
+      - name: Stop preview server
+        if: always()
+        run: pkill -f "preview-export.mjs" || true

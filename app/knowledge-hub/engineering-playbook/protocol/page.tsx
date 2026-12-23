@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import FadeIn from "@/components/FadeIn";
 import PlaybookBreadcrumbs from "@/components/PlaybookBreadcrumbs";
 import PlaybookNavigation from "@/components/PlaybookNavigation";
@@ -5,16 +6,13 @@ import ProcessSteps from "@/components/ProcessSteps";
 import ProtocolCTA from "@/components/ProtocolCTA";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Protocol Overview | Engineering Playbook",
-  description:
-    "Overview of TES verification methodology aligned with Eskom verification protocols. Full protocol pack available on request.",
-  openGraph: {
-    title: "Protocol Overview | Engineering Playbook",
-    description:
-      "Overview of TES verification methodology aligned with Eskom verification protocols. Full protocol pack available on request.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Verification Protocol | TES Engineering Playbook",
+  description: "Overview of TES verification methodology aligned with Eskom verification protocols. Full protocol pack available on request.",
+  path: "/knowledge-hub/engineering-playbook/protocol/",
+  socialTitle: "Protocol Overview | Engineering Playbook",
+  socialDescription: "Overview of TES verification methodology aligned with Eskom verification protocols. Full protocol pack available on request.",
+});
 
 export default function ProtocolOverviewPage() {
   return (
@@ -22,7 +20,7 @@ export default function ProtocolOverviewPage() {
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-20">
           <PlaybookBreadcrumbs />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700">
             Protocol Overview
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">

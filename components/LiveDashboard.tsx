@@ -1,35 +1,42 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 
 // --- INLINE ICONS (To prevent 'Sea of Red' errors) ---
 const Icons = {
   Temperature: ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path fillRule="evenodd" d="M13.5 4.06c0-1.058-.42-2.039-1.135-2.802A3.955 3.955 0 009.688.045 4.002 4.002 0 005.137 6.917c-.895.81-1.387 1.9-1.387 3.083 0 1.25.56 2.454 1.556 3.238l.006.004a4.01 4.01 0 001.624 2.89l.491.328a.75.75 0 00.832 0l.491-.328a4.01 4.01 0 001.624-2.89l.006-.004c.996-.784 1.556-1.988 1.556-3.238 0-1.183-.492-2.273-1.387-3.083.435-.91.65-1.91.65-2.956z" clipRule="evenodd" />
     </svg>
   ),
   Pressure: ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path fillRule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 6a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V6z" clipRule="evenodd" />
     </svg>
   ),
   TrendingDown: ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path fillRule="evenodd" d="M1.72 17.78a.75.75 0 001.06 1.06l5.47-5.47 2.47 2.47a.75.75 0 001.06 0l9.47-9.47a.75.75 0 00-1.06-1.06l-8.94 8.94-2.47-2.47a.75.75 0 00-1.06 0l-6 6z" clipRule="evenodd" />
     </svg>
   ),
   TrendingUp: ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path fillRule="evenodd" d="M1.72 6.22a.75.75 0 00-1.06 1.06l6 6a.75.75 0 001.06 0l2.47-2.47 8.94 8.94a.75.75 0 101.06-1.06l-9.47-9.47a.75.75 0 00-1.06 0l-2.47 2.47-5.47-5.47z" clipRule="evenodd" />
     </svg>
   )
 };
 
-// --- DATA LOGIC: FIXED PHYSICS ---
-// Scenario: Fouled condenser (High Back Pressure, Low TR) -> Clean (Low Back Pressure, High TR)
-const generateBaselineData = () => {
+// --- ILLUSTRATIVE DEMO DATA ---
+// Scenario: Fouled condenser (High Back Pressure, Low TR) -> Post-intervention (Low Back Pressure, High TR)
+interface ChartPoint {
+  week: number;
+  tr: number;
+  ttd: number;
+  backPressure: number;
+  phase: string;
+}
+
+const generateBaselineData = (): ChartPoint[] => {
   return [
     { week: 0, tr: 4.2, ttd: 8.5, backPressure: 12.5, phase: 'Fouled Baseline' },
     { week: 1, tr: 4.1, ttd: 8.8, backPressure: 12.8, phase: 'Fouled Baseline' },
@@ -37,7 +44,7 @@ const generateBaselineData = () => {
   ];
 };
 
-const generateInterventionData = () => {
+const generateInterventionData = (): ChartPoint[] => {
   return [
     { week: 0, tr: 4.2, ttd: 8.5, backPressure: 12.5, phase: 'Fouled Baseline' },
     { week: 1, tr: 4.1, ttd: 8.8, backPressure: 12.8, phase: 'Fouled Baseline' },
@@ -52,12 +59,136 @@ const generateInterventionData = () => {
   ];
 };
 
+const SERIES = [
+  { key: 'tr' as const, label: 'TR (Temp Rise) °C', color: '#34d399' },
+  { key: 'ttd' as const, label: 'TTD (Temp Diff) °C', color: '#fbbf24' },
+  { key: 'backPressure' as const, label: 'Back Pressure (kPa)', color: '#f87171', dashed: true },
+];
+
+const CHART = {
+  width: 640,
+  height: 280,
+  padding: { top: 16, right: 16, bottom: 36, left: 40 },
+  yMax: 14,
+  weekMax: 8,
+};
+
+function chartX(week: number): number {
+  const plotWidth = CHART.width - CHART.padding.left - CHART.padding.right;
+  return CHART.padding.left + (week / CHART.weekMax) * plotWidth;
+}
+
+function chartY(value: number): number {
+  const plotHeight = CHART.height - CHART.padding.top - CHART.padding.bottom;
+  return CHART.padding.top + plotHeight - (value / CHART.yMax) * plotHeight;
+}
+
+function buildLinePath(data: ChartPoint[], key: 'tr' | 'ttd' | 'backPressure'): string {
+  return data
+    .map((point, index) => `${index === 0 ? 'M' : 'L'}${chartX(point.week).toFixed(1)},${chartY(point[key]).toFixed(1)}`)
+    .join(' ');
+}
+
+function ScenarioChart({ data }: { data: ChartPoint[] }) {
+  const yTicks = [0, 2, 4, 6, 8, 10, 12, 14];
+  const xTicks = [0, 2, 4, 6, 8];
+  const bottom = CHART.height - CHART.padding.bottom;
+  const right = CHART.width - CHART.padding.right;
+
+  return (
+    <figure className="relative bg-slate-950/50 rounded-2xl p-4 lg:p-6 mb-8 border border-slate-800">
+      <div className="mb-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300" aria-hidden="true">
+        {SERIES.map((series) => (
+          <span key={series.key} className="inline-flex items-center gap-2">
+            <span
+              className="inline-block h-0.5 w-5 rounded-full"
+              style={{
+                backgroundColor: series.dashed ? 'transparent' : series.color,
+                borderTop: series.dashed ? `2px dashed ${series.color}` : undefined,
+              }}
+            />
+            {series.label}
+          </span>
+        ))}
+      </div>
+
+      <svg
+        viewBox={`0 0 ${CHART.width} ${CHART.height}`}
+        className="h-auto w-full"
+        role="img"
+        aria-labelledby="scenario-chart-title scenario-chart-desc"
+      >
+        <title id="scenario-chart-title">Illustrative cooling-water performance scenario</title>
+        <desc id="scenario-chart-desc">
+          Sample data across weeks 0 to 8: TR rises from 4.2 to 8.2 degrees Celsius, TTD falls
+          from 8.5 to 3.8 degrees Celsius and back pressure falls from 12.5 to 5.4 kilopascals.
+          These values are illustrative and not live plant data.
+        </desc>
+
+        {yTicks.map((tick) => (
+          <g key={`y-${tick}`}>
+            <line
+              x1={CHART.padding.left}
+              x2={right}
+              y1={chartY(tick)}
+              y2={chartY(tick)}
+              stroke="#1e293b"
+              strokeWidth="1"
+            />
+            <text
+              x={CHART.padding.left - 8}
+              y={chartY(tick) + 4}
+              textAnchor="end"
+              fill="#94a3b8"
+              fontSize="11"
+            >
+              {tick}
+            </text>
+          </g>
+        ))}
+
+        {xTicks.map((week) => (
+          <text
+            key={`x-${week}`}
+            x={chartX(week)}
+            y={CHART.height - 12}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="11"
+          >
+            W{week}
+          </text>
+        ))}
+
+        <line x1={CHART.padding.left} x2={right} y1={bottom} y2={bottom} stroke="#334155" strokeWidth="1" />
+
+        {SERIES.map((series) => (
+          <path
+            key={series.key}
+            d={buildLinePath(data, series.key)}
+            fill="none"
+            stroke={series.color}
+            strokeWidth={series.key === 'backPressure' ? 2 : 3}
+            strokeDasharray={series.dashed ? '6 5' : undefined}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+      </svg>
+      <figcaption className="sr-only">
+        Illustrative values only. Not live plant telemetry. At week 8 the scenario shows TR at 8.2
+        degrees Celsius, TTD at 3.8 degrees Celsius and back pressure at 5.4 kilopascals.
+      </figcaption>
+    </figure>
+  );
+}
+
 interface MetricCardProps {
   label: string;
   value: string;
   unit: string;
   trend: 'up' | 'down';
-  trendLabel: string; // e.g., "Efficiency Gain" or "Vacuum Recovery"
+  trendLabel: string;
   icon: React.ComponentType<{ className?: string }>;
   accentColor: 'emerald' | 'amber';
 }
@@ -88,7 +219,7 @@ function MetricCard({ label, value, unit, trend, trendLabel, icon: Icon, accentC
           </div>
         </div>
 
-        <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+        <div className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
           {label}
         </div>
 
@@ -96,7 +227,7 @@ function MetricCard({ label, value, unit, trend, trendLabel, icon: Icon, accentC
           <span className={`text-3xl lg:text-4xl font-bold bg-gradient-to-r ${gradientColor} bg-clip-text text-transparent tabular-nums`}>
             {value}
           </span>
-          <span className="text-sm font-medium text-slate-500">{unit}</span>
+          <span className="text-sm font-medium text-slate-300">{unit}</span>
         </div>
       </div>
     </div>
@@ -104,31 +235,33 @@ function MetricCard({ label, value, unit, trend, trendLabel, icon: Icon, accentC
 }
 
 export default function LiveDashboard() {
-  const [data, setData] = useState(generateBaselineData());
+  const [data, setData] = useState<ChartPoint[]>(generateBaselineData);
   const [isActive, setIsActive] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true);
-          setTimeout(() => {
-            setIsActive(true);
-            setData(generateInterventionData());
-          }, 1000);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
+    const node = ref.current;
+    if (!node || !('IntersectionObserver' in window)) {
+      return;
     }
 
-    return () => observer.disconnect();
-  }, [isVisible]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsActive(true);
+          setData(generateInterventionData());
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   const latestData = data[data.length - 1];
 
@@ -138,73 +271,31 @@ export default function LiveDashboard() {
       {/* Header */}
       <div className="relative flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
         <div>
-          <div className="flex items-center gap-3 mb-2">
-            <span className={`relative flex h-3 w-3`}>
-              {isActive && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>}
-              <span className={`relative inline-flex rounded-full h-3 w-3 ${isActive ? 'bg-emerald-500' : 'bg-red-500'}`}></span>
+          <div className="flex flex-wrap items-center gap-3 mb-2">
+            <span
+              className={`inline-flex rounded-full h-3 w-3 ${isActive ? 'bg-emerald-400' : 'bg-amber-400'}`}
+              aria-hidden="true"
+            />
+            <h3 className="text-white font-bold text-lg tracking-tight">Illustrative Performance Scenario</h3>
+            <span className="rounded-full border border-slate-600 bg-slate-800 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-slate-200">
+              Demo data
             </span>
-            <span className="text-white font-bold text-lg tracking-tight">Live Performance Data</span>
           </div>
-          <p className="text-sm text-slate-400">Comparing Baseline (Fouled) vs. Post-Intervention (Clean)</p>
+          <p className="text-sm text-slate-300">
+            Sample scenario comparing a fouled baseline with a post-intervention view. Not live plant telemetry.
+          </p>
         </div>
 
-        <div className={`self-start sm:self-auto text-xs font-bold px-4 py-2 rounded-full border transition-colors duration-500 ${isActive
-            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-            : 'bg-red-500/10 text-red-400 border-red-500/20'
-          }`}>
-          STATUS: {isActive ? 'TES ACTIVE' : 'FOULED BASELINE'}
+        <div className={`self-start sm:self-auto text-xs font-bold px-4 py-2 rounded-full border ${
+          isActive
+            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+            : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+        }`}>
+          SCENARIO: {isActive ? 'POST-INTERVENTION' : 'FOULED BASELINE'}
         </div>
       </div>
 
-      {/* Main Chart */}
-      <div className="relative bg-slate-950/50 rounded-2xl p-4 lg:p-6 mb-8 border border-slate-800">
-        <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-            <XAxis dataKey="week" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 12 }} />
-            <YAxis stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 12 }} />
-            <Tooltip
-              contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#f8fafc' }}
-              itemStyle={{ fontSize: '12px' }}
-            />
-            <Legend wrapperStyle={{ paddingTop: '20px' }} />
-
-            {/* TR (Good = Up) */}
-            <Line
-              type="monotone"
-              dataKey="tr"
-              name="TR (Temp Rise)"
-              stroke="#10b981" // Emerald
-              strokeWidth={3}
-              dot={false}
-              animationDuration={2000}
-            />
-
-            {/* TTD (Good = Down) */}
-            <Line
-              type="monotone"
-              dataKey="ttd"
-              name="TTD (Temp Diff)"
-              stroke="#f59e0b" // Amber
-              strokeWidth={3}
-              dot={false}
-              animationDuration={2000}
-            />
-
-            {/* Back Pressure (Good = Down) */}
-            <Line
-              type="monotone"
-              dataKey="backPressure"
-              name="Back Pressure (kPa)"
-              stroke="#ef4444" // Red
-              strokeWidth={2}
-              strokeDasharray="5 5"
-              dot={false}
-              animationDuration={2000}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
+      <ScenarioChart data={data} />
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -213,7 +304,7 @@ export default function LiveDashboard() {
           value={latestData.backPressure.toFixed(1)}
           unit="kPa"
           trend="down"
-          trendLabel="Restored"
+          trendLabel="Lower"
           icon={Icons.Pressure}
           accentColor="emerald"
         />
@@ -222,7 +313,7 @@ export default function LiveDashboard() {
           value={latestData.ttd.toFixed(1)}
           unit="°C"
           trend="down"
-          trendLabel="Optimized"
+          trendLabel="Lower"
           icon={Icons.Temperature}
           accentColor="emerald"
         />
@@ -231,14 +322,14 @@ export default function LiveDashboard() {
           value={latestData.tr.toFixed(1)}
           unit="°C"
           trend="up"
-          trendLabel="Recovered"
-          icon={Icons.TrendingUp} // Generic Trend Up Icon
+          trendLabel="Higher"
+          icon={Icons.TrendingUp}
           accentColor="amber"
         />
       </div>
 
-      <div className="mt-6 text-[10px] text-slate-500 text-center uppercase tracking-widest">
-        *Data based on verified thermodynamic baselines from similar interventions
+      <div className="mt-6 text-[10px] text-slate-400 text-center uppercase tracking-widest">
+        *Illustrative sample values only. Not live plant data.
       </div>
     </div>
   );

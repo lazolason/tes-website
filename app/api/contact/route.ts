@@ -13,8 +13,6 @@ interface ContactFormData {
   description?: string;
   topic?: string;
   website?: string;
-  recaptchaRequired?: string;
-  recaptcha_required?: string;
   recaptchaResponse?: string;
   "g-recaptcha-response"?: string;
 }
@@ -34,10 +32,6 @@ function getRecaptchaResponse(data: ContactFormData): string {
     data["g-recaptcha-response"]?.trim() ||
     ""
   );
-}
-
-function requiresRecaptcha(data: ContactFormData): boolean {
-  return data.recaptchaRequired === "1" || data.recaptcha_required === "1";
 }
 
 async function verifyRecaptcha(token: string, remoteIp: string | null) {
@@ -117,7 +111,6 @@ export async function POST(request: NextRequest) {
         description: getStringValue(formData.get("description")),
         topic: getStringValue(formData.get("topic")),
         website: getStringValue(formData.get("website")),
-        recaptchaRequired: getStringValue(formData.get("recaptcha_required")),
         recaptchaResponse: getStringValue(formData.get("g-recaptcha-response")),
       };
     }
@@ -132,6 +125,8 @@ export async function POST(request: NextRequest) {
     // Validation
     const errors: string[] = [];
     const recaptchaResponse = getRecaptchaResponse(data);
+    // Server-side decision: never trust a client-supplied recaptcha_required flag.
+    const recaptchaRequired = Boolean(process.env.RECAPTCHA_SECRET_KEY?.trim());
 
     if (!data.name || data.name.trim().length < 2) {
       errors.push("Name is required (at least 2 characters)");
@@ -157,7 +152,7 @@ export async function POST(request: NextRequest) {
       errors.push("Topic must be less than 200 characters");
     }
 
-    if (requiresRecaptcha(data) && !recaptchaResponse) {
+    if (recaptchaRequired && !recaptchaResponse) {
       errors.push("Please complete the security check");
     }
 
@@ -168,9 +163,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (requiresRecaptcha(data)) {
-      const remoteIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
-      const verification = await verifyRecaptcha(recaptchaResponse, remoteIp);
+    if (recaptchaRequired) {
+      // remoteip is optional. Do not derive it from client-controlled
+      // X-Forwarded-For headers.
+      const verification = await verifyRecaptcha(recaptchaResponse, null);
       if (!verification.ok) {
         return NextResponse.json(
           { success: false, errors: [verification.message] },

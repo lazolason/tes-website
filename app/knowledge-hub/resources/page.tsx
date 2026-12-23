@@ -1,17 +1,15 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Resources",
-  description:
-    "Technical resources, white papers and documentation from Mexel Energy Sustain: TES system overview, Mexel®432 technical data and case study reports.",
-  openGraph: {
-    title: "Resources | Mexel Energy Sustain",
-    description:
-      "Download technical resources, white papers and case study documentation.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Technical Resources | Mexel Energy Sustain",
+  description: "Technical resources, white papers and documentation: TES system overview, Mexel®432 technical data and case study reports.",
+  path: "/knowledge-hub/resources/",
+  socialTitle: "Resources | Mexel Energy Sustain",
+  socialDescription: "Download technical resources, white papers and case study documentation.",
+});
 
 export default function ResourcesPage() {
   return (
@@ -19,7 +17,7 @@ export default function ResourcesPage() {
       {/* Hero */}
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
             Resources
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
@@ -33,7 +31,7 @@ export default function ResourcesPage() {
             Looking for structured guidance?{" "}
             <Link
               href="/knowledge-hub/engineering-playbook"
-              className="font-semibold text-brand-500 hover:text-brand-900"
+              className="font-semibold text-emerald-700 hover:text-brand-900"
             >
               Open the TES Engineering Playbook →
             </Link>
@@ -59,7 +57,7 @@ export default function ResourcesPage() {
                 <div className="flex items-start justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-100">
                     <svg
-                      className="h-6 w-6 text-brand-500"
+                      className="h-6 w-6 text-emerald-700"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -73,7 +71,7 @@ export default function ResourcesPage() {
                     </svg>
                   </div>
                   <svg
-                    className="h-5 w-5 text-gray-400 transition-colors group-hover:text-brand-500"
+                    className="h-5 w-5 text-gray-400 transition-colors group-hover:text-emerald-700"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -86,7 +84,7 @@ export default function ResourcesPage() {
                     />
                   </svg>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-gray-900 group-hover:text-brand-500">
+                <h3 className="mt-4 text-base font-semibold text-gray-900 group-hover:text-emerald-700">
                   Kriel Power Station Report
                 </h3>
                 <p className="mt-2 text-sm text-gray-600 leading-relaxed">
@@ -118,17 +116,17 @@ export default function ResourcesPage() {
                     />
                   </svg>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-gray-400">
+                <h3 className="mt-4 text-base font-semibold text-gray-700">
                   Mexel®432 Technical Data Sheet
                 </h3>
-                <p className="mt-2 text-sm text-gray-400 leading-relaxed">
+                <p className="mt-2 text-sm text-gray-600 leading-relaxed">
                   Product specifications, application guidelines and chemistry
                   details. Available on request for qualified enquiries.
                 </p>
                 <div className="mt-4">
                   <Link
                     href="/contact"
-                    className="text-xs font-semibold text-brand-500 hover:text-brand-900"
+                    className="text-xs font-semibold text-emerald-700 hover:text-brand-900"
                   >
                     Request document →
                   </Link>
@@ -153,10 +151,10 @@ export default function ResourcesPage() {
                     />
                   </svg>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-gray-400">
+                <h3 className="mt-4 text-base font-semibold text-gray-700">
                   TES Master Evidence Pack
                 </h3>
-                <p className="mt-2 text-sm text-gray-400 leading-relaxed">
+                <p className="mt-2 text-sm text-gray-600 leading-relaxed">
                   Comprehensive documentation including verification protocol, WRC
                   correspondence and JET alignment. Available for station
                   engineers and decision-makers.
@@ -164,7 +162,7 @@ export default function ResourcesPage() {
                 <div className="mt-4">
                   <Link
                     href="/contact"
-                    className="text-xs font-semibold text-brand-500 hover:text-brand-900"
+                    className="text-xs font-semibold text-emerald-700 hover:text-brand-900"
                   >
                     Request document →
                   </Link>
@@ -202,10 +200,10 @@ export default function ResourcesPage() {
                   />
                 </svg>
               </div>
-              <h3 className="mt-4 text-base font-semibold text-gray-400">
+              <h3 className="mt-4 text-base font-semibold text-gray-700">
                 Kriel Power Station Report
               </h3>
-              <p className="mt-2 text-sm text-gray-400 leading-relaxed">
+              <p className="mt-2 text-sm text-gray-600 leading-relaxed">
                 Detailed technical report with baseline data, intervention
                 methodology and measured results. Available for qualified
                 station engineers.
@@ -213,7 +211,7 @@ export default function ResourcesPage() {
               <div className="mt-4">
                 <Link
                   href="/contact"
-                  className="text-xs font-semibold text-brand-500 hover:text-brand-900"
+                  className="text-xs font-semibold text-emerald-700 hover:text-brand-900"
                 >
                   Request report →
                 </Link>
@@ -236,10 +234,10 @@ export default function ResourcesPage() {
                   />
                 </svg>
               </div>
-              <h3 className="mt-4 text-base font-semibold text-gray-400">
+              <h3 className="mt-4 text-base font-semibold text-gray-700">
                 Industrial case studies
               </h3>
-              <p className="mt-2 text-sm text-gray-400 leading-relaxed">
+              <p className="mt-2 text-sm text-gray-600 leading-relaxed">
                 Anonymized reports from mining, refining and manufacturing
                 sites. Metrics, outcomes and lessons learned from TES
                 applications.
@@ -247,7 +245,7 @@ export default function ResourcesPage() {
               <div className="mt-4">
                 <Link
                   href="/contact"
-                  className="text-xs font-semibold text-brand-500 hover:text-brand-900"
+                  className="text-xs font-semibold text-emerald-700 hover:text-brand-900"
                 >
                   Request reports →
                 </Link>
@@ -290,7 +288,7 @@ export default function ResourcesPage() {
                   and toxicological data. Request the latest controlled SDS for site review.
                 </p>
                 <div className="mt-4">
-                  <Link href="/contact" className="text-xs font-semibold text-brand-500 hover:text-brand-900">
+                  <Link href="/contact" className="text-xs font-semibold text-emerald-700 hover:text-brand-900">
                     Request SDS →
                   </Link>
                 </div>
@@ -317,7 +315,7 @@ export default function ResourcesPage() {
                   review where relevant to the proposed application and local discharge limits.
                 </p>
                 <div className="mt-4">
-                  <Link href="/contact" className="text-xs font-semibold text-brand-500 hover:text-brand-900">
+                  <Link href="/contact" className="text-xs font-semibold text-emerald-700 hover:text-brand-900">
                     Request certificate →
                   </Link>
                 </div>
@@ -361,7 +359,7 @@ export default function ResourcesPage() {
                   >
                     Request Access
                   </Link>
-                  <p className="text-center text-xs text-gray-400">
+                  <p className="text-center text-xs text-gray-600">
                     Access granted to utility engineers.
                   </p>
                 </div>

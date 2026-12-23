@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import PremiumHero from "../components/PremiumHero";
@@ -32,29 +33,14 @@ const homeSocialImage = {
   alt: "Mexel Energy Sustain homepage social preview",
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Mexel®432 | Cooling-Water Efficiency Solutions",
-  description:
-    "Mexel®432 supports evidence-led condenser-performance and cooling-water efficiency reviews using thermodynamic baselines.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: "Mexel®432 | Cooling-Water Efficiency Solutions",
-    description:
-      "Mexel®432 supports evidence-led condenser-performance and cooling-water efficiency reviews using thermodynamic baselines.",
-    images: [homeSocialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mexel®432 | Cooling-Water Efficiency Solutions",
-    description:
-      "Mexel®432 supports evidence-led condenser-performance and cooling-water efficiency reviews using thermodynamic baselines.",
-    images: [homeSocialImage.url],
-  },
-};
+  description: "Mexel®432 supports evidence-led condenser-performance and cooling-water efficiency reviews using thermodynamic baselines.",
+  path: "/",
+  socialTitle: "Mexel®432 | Cooling-Water Efficiency Solutions",
+  socialDescription: "Mexel®432 supports evidence-led condenser-performance and cooling-water efficiency reviews using thermodynamic baselines.",
+  image: homeSocialImage,
+});
 
 export default function Home() {
   return (
@@ -70,13 +56,13 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 rounded-full mb-4">
-              Real-Time Performance
+              Illustrative Scenario
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mb-4">
-              See TES in Action
+              See the TES Review Loop in Action
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Demonstration view of how TR and TTD can be tracked through a baseline,
+              Illustrative demonstration of how TR and TTD can be tracked through a baseline,
               intervention and review window using station data.
             </p>
           </div>

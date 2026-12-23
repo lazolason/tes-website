@@ -130,23 +130,10 @@ function stringLength(string $value): int
     return strlen($value);
 }
 
-function getTruthyField(array $data, string $key): bool
-{
-    $value = strtolower(normaliseField($data, $key));
-    return in_array($value, ['1', 'true', 'yes', 'on'], true);
-}
-
 function getClientIp(): string
 {
-    $forwardedFor = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
-    if ($forwardedFor !== '') {
-        $parts = explode(',', $forwardedFor);
-        $candidate = trim((string) ($parts[0] ?? ''));
-        if ($candidate !== '') {
-            return $candidate;
-        }
-    }
-
+    // REMOTE_ADDR is set by the web server. X-Forwarded-For can be supplied by
+    // the client, so using it here would let bots bypass the rate limit.
     return trim((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
 }
 
@@ -287,12 +274,16 @@ $interest = normaliseField($data, 'interest');
 $topic = normaliseField($data, 'topic');
 $description = normaliseField($data, 'description');
 $website = normaliseField($data, 'website');
-$recaptchaRequired = getTruthyField($data, 'recaptcha_required') || getTruthyField($data, 'recaptchaRequired');
 $recaptchaResponse = normaliseField($data, 'g-recaptcha-response');
 
 if ($recaptchaResponse === '') {
     $recaptchaResponse = normaliseField($data, 'recaptchaResponse');
 }
+
+// The server decides whether reCAPTCHA is required. Never trust a
+// client-supplied recaptcha_required flag, which a bot can simply omit.
+$recaptchaSecret = getRecaptchaSecret();
+$recaptchaRequired = $recaptchaSecret !== '';
 
 if ($website !== '') {
     respond(
@@ -352,16 +343,6 @@ if (!withinRateLimit(5, 900)) {
 }
 
 if ($recaptchaRequired) {
-    $recaptchaSecret = getRecaptchaSecret();
-    if ($recaptchaSecret === '') {
-        respond(
-            500,
-            ['success' => false, 'errors' => ['Security verification is not configured. Please email info@mexelenergysustain.com directly.']],
-            'Security Verification Unavailable',
-            'Security verification is not configured. Please email info@mexelenergysustain.com directly.'
-        );
-    }
-
     $verification = verifyRecaptchaToken($recaptchaSecret, $recaptchaResponse, getClientIp());
     if (!($verification['ok'] ?? false)) {
         $verificationStatus = isset($verification['status']) ? (int) $verification['status'] : 400;

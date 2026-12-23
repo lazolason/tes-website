@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -12,6 +12,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const technicalAuditHref = '/contact?topic=Technical%20Audit';
 
   const toggleDropdown = (dropdown: string) => {
@@ -23,15 +24,36 @@ export default function Navbar() {
       setScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setActiveDropdown(null);
+        setIsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveDropdown(null);
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   return (
-    <nav className={`fixed top-0 z-50 w-full border-b transition-all duration-300 ${
+    <nav ref={navRef} aria-label="Main navigation" className={`fixed top-0 z-50 w-full border-b transition-all duration-300 ${
       scrolled
-        ? 'border-white/20 bg-slate-900/98 backdrop-blur-lg shadow-lg shadow-slate-900/50'
-        : 'border-white/10 bg-slate-900/95 backdrop-blur-md'
+        ? 'border-white/20 bg-slate-900 backdrop-blur-lg shadow-lg shadow-slate-900/50'
+        : 'border-white/10 bg-slate-900 backdrop-blur-md'
     }`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-14 sm:h-16 md:h-20 items-center justify-between">
@@ -62,11 +84,12 @@ export default function Navbar() {
               <Link href="/mexel432" className="text-sm font-semibold text-emerald-300 hover:text-emerald-200">Mexel®432</Link>
 
               {/* Solutions Dropdown */}
-              <div className="relative group" onMouseLeave={() => setActiveDropdown(null)}>
+              <div className="relative group" onMouseLeave={() => setActiveDropdown(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveDropdown(null); }}>
                 <button
+                  type="button"
                   onClick={() => toggleDropdown('solutions')}
                   onMouseEnter={() => setActiveDropdown('solutions')}
-                  className="flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-white focus:outline-none transition-colors duration-150"
+                  className="flex items-center gap-1 rounded text-sm font-medium text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 transition-colors duration-150"
                   aria-expanded={activeDropdown === 'solutions'}
                   aria-haspopup="true"
                 >
@@ -102,11 +125,12 @@ export default function Navbar() {
               </div>
 
               {/* Industries Dropdown */}
-              <div className="relative group" onMouseLeave={() => setActiveDropdown(null)}>
+              <div className="relative group" onMouseLeave={() => setActiveDropdown(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveDropdown(null); }}>
                 <button
+                  type="button"
                   onClick={() => toggleDropdown('industries')}
                   onMouseEnter={() => setActiveDropdown('industries')}
-                  className="flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-white focus:outline-none transition-colors duration-150"
+                  className="flex items-center gap-1 rounded text-sm font-medium text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 transition-colors duration-150"
                   aria-expanded={activeDropdown === 'industries'}
                   aria-haspopup="true"
                 >
@@ -142,11 +166,12 @@ export default function Navbar() {
               </div>
 
               {/* Knowledge Hub Dropdown */}
-              <div className="relative group" onMouseLeave={() => setActiveDropdown(null)}>
+              <div className="relative group" onMouseLeave={() => setActiveDropdown(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveDropdown(null); }}>
                 <button
+                  type="button"
                   onClick={() => toggleDropdown('knowledge')}
                   onMouseEnter={() => setActiveDropdown('knowledge')}
-                  className="flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-white focus:outline-none transition-colors duration-150"
+                  className="flex items-center gap-1 rounded text-sm font-medium text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 transition-colors duration-150"
                   aria-expanded={activeDropdown === 'knowledge'}
                   aria-haspopup="true"
                 >
@@ -201,11 +226,11 @@ export default function Navbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-800 hover:text-white focus:outline-none"
+              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
               aria-controls="mobile-menu"
               aria-expanded={isOpen}
             >
-              <span className="sr-only">Open main menu</span>
+              <span className="sr-only">{isOpen ? "Close main menu" : "Open main menu"}</span>
               {isOpen ? (
                 <X className="block h-6 w-6" aria-hidden="true" />
               ) : (

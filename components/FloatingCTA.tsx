@@ -28,11 +28,13 @@ export default function FloatingCTA() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (pathname === "/contact") return null;
+  if (pathname.startsWith("/contact")) return null;
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
+      aria-hidden={!isVisible}
+      inert={!isVisible}
+      className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-16 opacity-0"
         }`}
     >
       <Button

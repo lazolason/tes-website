@@ -60,7 +60,7 @@ export default function PremiumHero() {
                             {/* Primary Button */}
                             <Link
                                 href="/mexel432"
-                                className={cn(buttonVariants({ variant: "default", size: "lg" }), "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/40")}
+                                className={cn(buttonVariants({ variant: "default", size: "lg" }), "bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-900/40")}
                                 onClick={() =>
                                     trackEvent('datasheet_click', {
                                         event_category: 'engagement',
@@ -121,7 +121,7 @@ export default function PremiumHero() {
                             {/* Header */}
                             <div className="flex items-center justify-between border-b border-slate-800 pb-6 mb-6">
                                 <div>
-                                    <h3 className="text-lg font-semibold text-white">Mexel®432 Evidence Pathway</h3>
+                                    <h2 className="text-lg font-semibold text-white">Mexel®432 Evidence Pathway</h2>
                                     <p className="text-sm text-slate-400">Kriel Power Station — 2018 RT&amp;D evidence</p>
                                 </div>
                                 <div className="h-2 w-2 rounded-full bg-brand-500" />

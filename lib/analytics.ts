@@ -68,7 +68,7 @@ export function trackCompanyProfileOpen(location: string): void {
   trackEvent("company_profile_open", {
     event_category: "engagement",
     cta_location: location,
-    destination: "/company-profile-static/index.html",
+    destination: "/company-profile/",
   });
 }
 

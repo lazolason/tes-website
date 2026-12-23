@@ -231,7 +231,7 @@ export default function TechnicalDosingSpec() {
                                         aria-label="Run guided dosing simulation demonstration"
                                         aria-live="polite"
                                         aria-busy={isGuided}
-                                        className="bg-emerald-600 hover:bg-emerald-500 text-white border-none shadow-[0_0_15px_rgba(16,185,129,0.4)]"
+                                        className="bg-emerald-600 hover:bg-emerald-700 text-white border-none shadow-[0_0_15px_rgba(16,185,129,0.4)]"
                                     >
                                         {isGuided ? "Simulation Running..." : "Run Guided Simulation"}
                                     </Button>

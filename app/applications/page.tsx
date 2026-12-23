@@ -1,19 +1,17 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import SystemHeader from "../../components/SystemHeader";
 import { Button } from "../../components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "TES Applications",
-  description:
-    "TES applications for wet-cooled power stations and industrial cooling-water systems. Structured pilots use baseline, intervention and verification steps.",
-  openGraph: {
-    title: "TES Applications | Mexel Energy Sustain",
-    description:
-      "Where TES fits: power stations and industrial cooling-water users.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "TES Applications | Mexel Energy Sustain",
+  description: "TES applications for wet-cooled power stations and industrial cooling-water systems. Structured pilots use baseline, intervention and verification steps.",
+  path: "/applications/",
+  socialTitle: "TES Applications | Mexel Energy Sustain",
+  socialDescription: "Where TES fits: power stations and industrial cooling-water users.",
+});
 
 export default function ApplicationsPage() {
   return (

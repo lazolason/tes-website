@@ -34,7 +34,7 @@ export default function PlaybookNavigation({
         {next ? (
           <Link
             href={next.href}
-            className="text-sm font-semibold text-brand-500 hover:text-brand-900"
+            className="text-sm font-semibold text-emerald-700 hover:text-brand-900"
           >
             {next.label} →
           </Link>

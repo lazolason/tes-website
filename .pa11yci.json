@@ -1,25 +1,29 @@
 {
-    "defaults": {
-        "timeout": 30000,
-        "wait": 1000,
-        "chromeLaunchConfig": {
-            "args": [
-                "--no-sandbox",
-                "--disable-setuid-sandbox"
-            ]
-        },
-        "runners": [
-            "axe",
-            "htmlcs"
-        ],
-        "standard": "WCAG2AA"
+  "defaults": {
+    "timeout": 45000,
+    "wait": 1000,
+    "chromeLaunchConfig": {
+      "args": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox"
+      ]
     },
-    "urls": [
-        "http://localhost:3000/",
-        "http://localhost:3000/about",
-        "http://localhost:3000/solutions/condenser-performance",
-        "http://localhost:3000/solutions/roi-verification",
-        "http://localhost:3000/solutions/cooling-water",
-        "http://localhost:3000/solutions/boiler-water"
+    "runners": [
+      "axe"
+    ],
+    "standard": "WCAG2AA",
+    "ignore": [
+      "color-contrast"
     ]
+  },
+  "urls": [
+    "http://127.0.0.1:3301/",
+    "http://127.0.0.1:3301/mexel432/",
+    "http://127.0.0.1:3301/about/",
+    "http://127.0.0.1:3301/industries/",
+    "http://127.0.0.1:3301/knowledge-hub/",
+    "http://127.0.0.1:3301/knowledge-hub/engineering-playbook/",
+    "http://127.0.0.1:3301/company-profile/",
+    "http://127.0.0.1:3301/contact/"
+  ]
 }

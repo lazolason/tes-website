@@ -1,18 +1,16 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "About Mexel Energy Sustain",
-  description:
-    "About Mexel Energy Sustain (Pty) Ltd – a South African company focused on cooling-water efficiency using Mexel®432 chemistry, IoT dosing and the TES verification framework.",
-  openGraph: {
-    title: "About Mexel Energy Sustain",
-    description:
-      "South African company focused on cooling-water and thermal efficiency for power stations and industrial plants.",
-  },
-};
+  description: "South African company delivering cooling-water efficiency through Mexel®432 chemistry, IoT dosing and the TES verification framework.",
+  path: "/about/",
+  socialTitle: "About Mexel Energy Sustain",
+  socialDescription: "South African company focused on cooling-water and thermal efficiency for power stations and industrial plants.",
+});
 
 export default function AboutPage() {
   return (
@@ -54,19 +52,19 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 text-center">
             <div>
               <p className="text-3xl font-bold">30%</p>
-              <p className="text-emerald-100 text-sm mt-1">Cleanliness-factor improvement<br/><span className="text-xs opacity-75">(Kriel Unit 6, report conclusion)</span></p>
+              <p className="text-emerald-100 text-sm mt-1">Cleanliness-factor improvement<br/><span className="text-xs text-emerald-50">(Kriel Unit 6, report conclusion)</span></p>
             </div>
             <div>
               <p className="text-3xl font-bold">4.3°C</p>
-              <p className="text-emerald-100 text-sm mt-1">Later actual TTD<br/><span className="text-xs opacity-75">(Kriel Unit 6 report observation)</span></p>
+              <p className="text-emerald-100 text-sm mt-1">Later actual TTD<br/><span className="text-xs text-emerald-50">(Kriel Unit 6 report observation)</span></p>
             </div>
             <div>
               <p className="text-3xl font-bold">5ppm</p>
-              <p className="text-emerald-100 text-sm mt-1">Daily trial dose<br/><span className="text-xs opacity-75">(30 min/day Kriel protocol)</span></p>
+              <p className="text-emerald-100 text-sm mt-1">Daily trial dose<br/><span className="text-xs text-emerald-50">(30 min/day Kriel protocol)</span></p>
             </div>
             <div>
               <p className="text-3xl font-bold">93%</p>
-              <p className="text-emerald-100 text-sm mt-1">Aerobic bacteria kill<br/><span className="text-xs opacity-75">(Lab biocide comparison, report p.14)</span></p>
+              <p className="text-emerald-100 text-sm mt-1">Aerobic bacteria kill<br/><span className="text-xs text-emerald-50">(Lab biocide comparison, report p.14)</span></p>
             </div>
           </div>
         </div>
@@ -336,7 +334,7 @@ export default function AboutPage() {
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex justify-center items-center rounded-xl bg-emerald-500 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-900/40 hover:bg-emerald-400 transition-colors"
+                className="inline-flex justify-center items-center rounded-xl bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-900/40 hover:bg-emerald-700 transition-colors"
               >
                 Contact Engineering
               </Link>

@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -7,16 +8,13 @@ import SectionHeading from "@/components/ui/SectionHeading";
 // REMOVED: NavIcons import (Using inline SVG for safety)
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "Core Industries",
-  description:
-    "TES and Mexel®432 applications for critical infrastructure: Power Generation, Heavy Industry, and Mining Cooling Systems.",
-  openGraph: {
-    title: "Core Industries | Mexel Energy Sustain",
-    description:
-      "Cooling-water efficiency for Power Generation, Heavy Industry, and Mining.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Core Industries | Mexel Energy Sustain",
+  description: "TES and Mexel®432 applications for critical infrastructure: power generation, heavy industry and mining cooling systems.",
+  path: "/industries/",
+  socialTitle: "Core Industries | Mexel Energy Sustain",
+  socialDescription: "Cooling-water efficiency for power generation, heavy industry and mining.",
+});
 
 export default function IndustriesPage() {
 
@@ -41,6 +39,7 @@ export default function IndustriesPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            titleAs="h1"
             tag="Core Infrastructure"
             title="Sectors Engineered for Thermal Recovery."
             description="Our primary → secondary baseline methodology is designed for high-MW environments where cooling-water performance is a critical production constraint."
@@ -122,7 +121,7 @@ export default function IndustriesPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             {/* Primary: Request Specs */}
-            <Button asChild size="lg" className="bg-emerald-600 hover:bg-emerald-500 text-white border-none">
+            <Button asChild size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white border-none">
               <Link href="/contact">
                 Request Specifications
               </Link>

@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import { Metadata } from 'next';
 import Link from 'next/link';
 import FadeIn from '@/components/FadeIn';
@@ -10,21 +11,14 @@ const knowledgeHubSocialImage = {
   alt: "Mexel Energy Sustain knowledge hub social preview",
 };
 
-export const metadata: Metadata = {
-  title: 'Knowledge Hub | Mexel Energy Sustain',
-  description: 'TES Knowledge Base: methodology, engineering FAQ, evidence library, and advanced technical guidance for wet-cooled power stations and industrial cooling systems.',
-  openGraph: {
-    title: 'Knowledge Hub | Mexel Energy Sustain',
-    description: 'Central reference for engineers evaluating TES: methodology, FAQ, case studies and advanced technical guidance.',
-    images: [knowledgeHubSocialImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Knowledge Hub | Mexel Energy Sustain',
-    description: 'Central reference for engineers evaluating TES: methodology, FAQ, case studies and advanced technical guidance.',
-    images: [knowledgeHubSocialImage.url],
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Knowledge Hub | Mexel Energy Sustain",
+  description: "TES Knowledge Base: methodology, engineering FAQ, evidence library and advanced technical guidance for wet-cooled power stations and industrial cooling.",
+  path: "/knowledge-hub/",
+  socialTitle: "Knowledge Hub | Mexel Energy Sustain",
+  socialDescription: "Central reference for engineers evaluating TES: methodology, FAQ, case studies and advanced technical guidance.",
+  image: knowledgeHubSocialImage,
+});
 
 // Icons for quick navigation
 const Icons = {

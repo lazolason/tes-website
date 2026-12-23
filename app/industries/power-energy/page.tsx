@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
@@ -6,16 +7,13 @@ import { ArrowRightIcon } from "@/components/icons/NavIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "Power & Energy | Industries",
-  description:
-    "TES and Mexel®432 for wet-cooled power stations: reducing condenser fouling, improving efficiency, and extending asset life.",
-  openGraph: {
-    title: "Power & Energy Solutions | Mexel Energy Sustain",
-    description:
-      "Cooling-water treatment for coal, gas, and nuclear power generation facilities.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Power & Energy | Mexel Energy Sustain",
+  description: "TES and Mexel®432 for wet-cooled power stations: reducing condenser fouling, improving efficiency, and extending asset life.",
+  path: "/industries/power-energy/",
+  socialTitle: "Power & Energy Solutions | Mexel Energy Sustain",
+  socialDescription: "Cooling-water treatment for coal, gas, and nuclear power generation facilities.",
+});
 
 export default function PowerEnergyPage() {
   return (

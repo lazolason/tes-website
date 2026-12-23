@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import type { Metadata } from "next";
@@ -9,24 +10,14 @@ const caseStudiesSocialImage = {
   alt: "Mexel Energy Sustain case studies social preview",
 };
 
-export const metadata: Metadata = {
-  title: "Case Studies | TES",
-  description:
-    "TES case studies and technical references for Mexel®432 cooling-water treatment, including prior Eskom RT&D evidence and international deployment references.",
-  openGraph: {
-    title: "TES Case Studies | Mexel Energy Sustain",
-    description:
-      "Evidence-led references for engineers reviewing TES, Kriel RT&D observations and international Mexel®432 deployments.",
-    images: [caseStudiesSocialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TES Case Studies | Mexel Energy Sustain",
-    description:
-      "Evidence-led references for engineers reviewing TES, Kriel RT&D observations and international Mexel®432 deployments.",
-    images: [caseStudiesSocialImage.url],
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "TES Case Studies | Mexel Energy Sustain",
+  description: "TES case studies and technical references for Mexel®432 cooling-water treatment, including Eskom RT&D evidence and international deployments.",
+  path: "/knowledge-hub/case-studies/",
+  socialTitle: "TES Case Studies | Mexel Energy Sustain",
+  socialDescription: "Evidence-led references for engineers reviewing TES, Kriel RT&D observations and international Mexel®432 deployments.",
+  image: caseStudiesSocialImage,
+});
 
 export default function CaseStudiesPage() {
   return (
@@ -69,7 +60,7 @@ export default function CaseStudiesPage() {
             <FadeIn delay={100}>
               <div className="rounded-lg border bg-white p-4 shadow-sm">
                 <div className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-100">
-                  <svg className="h-5 w-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="h-5 w-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
                 </div>
@@ -137,7 +128,7 @@ export default function CaseStudiesPage() {
       {/* South Africa case studies */}
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
             South Africa
           </p>
           <h2 className="mt-2 text-2xl font-bold text-gray-900">
@@ -159,10 +150,10 @@ export default function CaseStudiesPage() {
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
                       Eskom • Wet-cooled coal
                     </p>
-                    <h3 className="mt-2 text-lg font-semibold text-gray-900 group-hover:text-brand-500">
+                    <h3 className="mt-2 text-lg font-semibold text-gray-900 group-hover:text-emerald-700">
                       Kriel Power Station
                     </h3>
                   </div>
@@ -187,7 +178,7 @@ export default function CaseStudiesPage() {
                     Biofouling control
                   </span>
                 </div>
-                <p className="mt-4 text-xs font-semibold text-brand-500 group-hover:underline">
+                <p className="mt-4 text-xs font-semibold text-emerald-700 group-hover:underline">
                   Read full case study →
                 </p>
               </Link>
@@ -235,7 +226,7 @@ export default function CaseStudiesPage() {
               </h3>
               <div className="mt-3 grid gap-4 md:grid-cols-3">
                 <div>
-                  <p className="text-xs font-medium text-brand-500">
+                  <p className="text-xs font-medium text-emerald-700">
                     Complex water chemistry
                   </p>
                   <p className="mt-1 text-xs text-gray-600 leading-relaxed">
@@ -245,7 +236,7 @@ export default function CaseStudiesPage() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-brand-500">
+                  <p className="text-xs font-medium text-emerald-700">
                     Established protocols
                   </p>
                   <p className="mt-1 text-xs text-gray-600 leading-relaxed">
@@ -256,7 +247,7 @@ export default function CaseStudiesPage() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-brand-500">
+                  <p className="text-xs font-medium text-emerald-700">
                     Independent verification
                   </p>
                   <p className="mt-1 text-xs text-gray-600 leading-relaxed">
@@ -273,7 +264,7 @@ export default function CaseStudiesPage() {
       {/* International references */}
       <section className="border-b">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
             International
           </p>
           <h2 className="mt-2 text-2xl font-bold text-gray-900">
@@ -371,19 +362,19 @@ export default function CaseStudiesPage() {
                   </p>
                   <div className="mt-4 space-y-2 text-xs text-gray-700">
                     <p className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="h-4 w-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                       Technical site reports and performance summaries
                     </p>
                     <p className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="h-4 w-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                       </svg>
                       Baseline vs. intervention data comparisons
                     </p>
                     <p className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="h-4 w-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                       </svg>
                       Industry-specific application guidance
@@ -399,7 +390,7 @@ export default function CaseStudiesPage() {
                   </Link>
                   <Link
                     href="/knowledge-hub/resources"
-                    className="inline-flex items-center justify-center text-sm font-semibold text-brand-500 hover:text-brand-900"
+                    className="inline-flex items-center justify-center text-sm font-semibold text-emerald-700 hover:text-brand-900"
                   >
                     Browse resources →
                   </Link>

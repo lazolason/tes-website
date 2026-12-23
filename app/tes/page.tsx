@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -38,16 +39,13 @@ const Icons = {
   )
 };
 
-export const metadata: Metadata = {
-  title: "TES Integrated System",
-  description:
-    "TES combines Mexel®432 emulsion, controlled dosing hardware, and thermodynamic monitoring for cooling-water performance review.",
-  openGraph: {
-    title: "TES Integrated System | Mexel Energy Sustain",
-    description:
-      "Controlled dosing units, Mexel®432 emulsion, and cooling-water performance monitoring.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "TES Integrated System | Mexel Energy Sustain",
+  description: "TES combines Mexel®432 emulsion, controlled dosing hardware, and thermodynamic monitoring for cooling-water performance review.",
+  path: "/tes/",
+  socialTitle: "TES Integrated System | Mexel Energy Sustain",
+  socialDescription: "Controlled dosing units, Mexel®432 emulsion and cooling-water performance monitoring.",
+});
 
 export default function TesPage() {
   const jsonLd = {

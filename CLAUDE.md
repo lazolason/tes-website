@@ -1,110 +1,75 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for AI coding agents working in this repository.
 
 ## Project Overview
 
-Mexel Energy Sustain Website - A Next.js 14 marketing website for TES (Thermal Efficiency Solution) cooling-water efficiency products. Built with TypeScript and Tailwind CSS.
+Mexel Energy Sustain marketing website. Next.js 15 (App Router), TypeScript (strict mode), Tailwind CSS. The site is a static export (`output: 'export'`) deployed to Afrihost. There is no active CMS and no Sanity dependency. All content is static in `.tsx` files.
 
-**Important Context**: While the project structure includes Sanity CMS directories (`schemas/`, `lib/sanity.queries.ts`) and the README references it, **Sanity CMS is completely inactive**. All content is static and hardcoded in `.tsx` files. The `lib/sanity.queries.ts` is explicitly stubbed out, and no Sanity dependencies exist in `package.json`.
-
-## Development Commands
+## Commands
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server (http://localhost:3000)
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Run ESLint
+npm run dev               # http://localhost:3000
+npm run build             # static export to out/
+npm run preview:export:serve  # serve out/ on http://127.0.0.1:3301
+npm start                 # alias for preview:export:serve
 npm run lint
+npm run typecheck
+npm run test:smoke
+npm run optimize-images   # recompress public/ and regenerate responsive WebP variants
 ```
+
+Node.js 20 or newer. Use `npm ci` when a lockfile install is needed; `package-lock.json` is committed.
 
 ## Architecture
 
-### Routing & Pages
-- **App Router**: File-system based routing using Next.js 14 App Router in `app/` directory
-- **Main Pages**:
-  - `/` - Homepage with hero, stats, process steps, testimonials ([app/page.tsx](app/page.tsx))
-  - `/tes` - TES System details
-  - `/products` - Product listings
-  - `/industries/*` - Industry-specific pages (power-energy, mining, refineries, food-beverage, agriculture, data-centres, ports)
-  - `/knowledge-hub/*` - Resources, case studies, advanced engineering content
-  - `/contact` - Contact form with custom layout
-  - `/about` - About page
+### Routing and pages
 
-### Layout Structure
-- **Root Layout** ([app/layout.tsx](app/layout.tsx)):
-  - Global wrapper with comprehensive SEO metadata
-  - Includes Navbar, Footer, FloatingCTA components
-  - Uses `suppressHydrationWarning` on `<html>` tag
-- **Contact Layout** ([app/contact/layout.tsx](app/contact/layout.tsx)): Custom layout override for contact page
+App Router in `app/`. Main routes: `/`, `/mexel432/`, `/tes/`, `/products/`, `/applications/`, `/industries/` (with power-energy, mining, hvac-data-centers), `/knowledge-hub/` (with engineering-playbook pages, case studies and resources), `/company-profile/` (React page styled with scoped CSS in `app/company-profile/company-profile.css`), `/contact/`, `/about/`, `/legal/`.
 
-### Components Architecture
-All components in `components/` are functional React components using TypeScript. Client-side interactivity requires `"use client"` directive.
+### Layout
 
-**Key Components**:
-- **Navbar** ([components/Navbar.tsx](components/Navbar.tsx)): Mega Menu navigation with dropdown panels for Industries and Knowledge Hub. Includes mobile hamburger menu and sticky behavior with scroll effects.
-- **Footer** ([components/Footer.tsx](components/Footer.tsx)): Multi-column footer with links and contact info
-- **FloatingCTA** ([components/FloatingCTA.tsx](components/FloatingCTA.tsx)): Sticky CTA button that appears on scroll
-- **BeforeAfterSlider** ([components/BeforeAfterSlider.tsx](components/BeforeAfterSlider.tsx)): Interactive before/after comparison slider
-- **ProcessSteps** ([components/ProcessSteps.tsx](components/ProcessSteps.tsx)): Animated 4-step process visualization with scroll triggers
-- **AnimatedStats** ([components/AnimatedStats.tsx](components/AnimatedStats.tsx)): Counter animations for statistics
-- **FadeIn** ([components/FadeIn.tsx](components/FadeIn.tsx)): Reusable scroll-triggered fade-in animation wrapper
+- `app/layout.tsx`: root layout with Navbar, Footer, FloatingCTA, PageTransition and base metadata. Do not put a canonical URL or robots meta here; pages set their own metadata.
+- `app/contact/layout.tsx`: metadata for the client-side contact page.
+- `app/company-profile/page.tsx`: metadata plus `components/company-profile/CompanyProfileContent.tsx`.
 
-### API Routes
-- **Contact Form** ([app/api/contact/route.ts](app/api/contact/route.ts)): POST endpoint for handling contact form submissions
+### Components
 
-### Styling Conventions
-- **Tailwind CSS**: Utility-first approach throughout the codebase
-- **Global Styles**: [app/globals.css](app/globals.css) contains base styles and custom CSS variables
-- **Color Palette**:
-  - Primary brand colors defined in `globals.css` with CSS custom properties
-  - Slate grays for text and backgrounds
-  - Emerald/green accents for CTAs and highlights
-- **Responsive Design**: Mobile-first approach with `md:`, `lg:`, `xl:` breakpoints
-- Avoid creating custom CSS files; extend Tailwind config ([tailwind.config.ts](tailwind.config.ts)) or use `globals.css` for global overrides
+Functional React components with TypeScript. `"use client"` where interactivity is needed.
 
-### TypeScript Configuration
-- **Strict Mode**: Currently disabled (`"strict": false` in [tsconfig.json](tsconfig.json))
-- **Component Props**: Define TypeScript interfaces for component props
-- **Target**: ES5 for broad browser compatibility
+Key components: `Navbar` (mega menu, mobile menu, keyboard Escape/outside click handling), `Footer`, `FloatingCTA`, `LiveDashboard` (illustrative SVG scenario chart, not live telemetry), `BeforeAfterSlider`, `ModernProcess`, `PremiumHero`, `FadeIn`, `SystemHeader`, and UI primitives in `components/ui/`.
 
-## Content Strategy
+### Styling
 
-All content is static and embedded directly in TSX files. When updating content:
-- Edit the relevant page file in `app/` directory
-- Update components in `components/` directory
-- Modify static metadata in [app/layout.tsx](app/layout.tsx) for SEO changes
+Tailwind CSS utility-first. `app/globals.css` holds base styles and reduced-motion rules. `tailwind.config.ts` defines the palette; `emerald.600` is overridden to `#047857` so white text meets WCAG AA contrast. Company profile styles are scoped under `.company-profile`.
 
-The `schemas/` directory contains Sanity CMS schema definitions but these are **reference only** and not actively used.
+### TypeScript
 
-## Navigation Structure
+`tsconfig.json` has `strict: true`. Define interfaces for component props. Avoid `any`.
 
-The Navbar implements a **Mega Menu** pattern with two main dropdown sections:
-1. **Industries**: Power & Energy, Mining, Refineries, Food & Beverage, Agriculture, Data Centres, Ports
-2. **Knowledge Hub**: Resources, Case Studies, Advanced Engineering
+## Content and SEO
 
-Menu items are defined in `navItems` array in [components/Navbar.tsx](components/Navbar.tsx). Update this array when adding/removing pages.
+- Use `buildMetadata` from `lib/seo.ts` for every page's `metadata` export. It sets an absolute title, per-page canonical, Open Graph image, Twitter card and optional keywords.
+- Canonical URLs are relative to `NEXT_PUBLIC_SITE_URL`, which defaults to `https://mexelenergysustain.com`.
+- `app/sitemap.ts` lists all routes; add new routes there. `app/robots.ts` disallows only `/forms/` and `/contact.php`.
+- `app/not-found.tsx` renders the custom 404; `public/.htaccess` maps it with `ErrorDocument 404 /404.html`.
 
-## SEO & Metadata
+## Images
 
-- Base metadata configured in [app/layout.tsx](app/layout.tsx)
-- Includes OpenGraph, Twitter cards, and robots directives
-- `NEXT_PUBLIC_SITE_URL` environment variable controls canonical URLs (defaults to `https://mexelenergysustain.com`)
-- Individual pages can override metadata using Next.js `Metadata` export
-- [app/sitemap.ts](app/sitemap.ts) generates XML sitemap
-- [app/robots.ts](app/robots.ts) generates robots.txt
+`next.config.mjs` uses a custom image loader (`lib/imageLoader.ts`) because static export has no server-side image optimiser. `npm run optimize-images` recompresses oversized raster files in `public/` in place and generates WebP variants in `public/images/responsive/` for `RESPONSIVE_SOURCES` in `scripts/optimize-images.js`. Add new raster `<Image>` sources to that list and rerun the script. Use `sizes` on responsive images.
 
-## Static Assets
+## Contact form
 
-- **Images**: Stored in `public/` directory
-- **Reference**: Use Next.js `<Image>` component with relative paths (e.g., `/logo.png`)
-- **Icons**: Inline SVG icons defined directly in components (see Navbar Icons)
+- Production: `public/contact.php` includes `public/forms/contact.php`, which validates input, applies an IP rate limit based on `REMOTE_ADDR`, checks a honeypot and always verifies reCAPTCHA when a secret is configured. Never trust client-supplied flags such as `recaptcha_required` or `X-Forwarded-For` for security decisions.
+- Local dev: `app/api/contact/route.ts` mirrors validation for `npm run dev`; it is not included in the static export.
+
+## CI and testing
+
+- `.github/workflows/a11y.yml` runs `npm ci`, builds and runs pa11y-ci against the preview server using `.pa11yci.json`. Pa11y intentionally ignores `color-contrast` (axe returns needs-review errors for text over background images and translucent overlays); Lighthouse CI's accessibility assertion covers computed contrast.
+- `.github/workflows/lighthouse.yml` runs Lighthouse CI with `lighthouserc.json` assertions.
+- `npm run test:smoke` runs the regression suite against `out/`.
+
+## Business lane guardrail
+
+This site is the MES/TES lane (cooling-water and condenser treatment with Mexel 432). Boiler and steam-side opportunities belong to the PISO/ODACON lane and must not be offered as MES/TES services or options.

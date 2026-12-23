@@ -20,7 +20,7 @@ export default function GlobalError({
             <body className="bg-white text-slate-900 antialiased font-sans flex items-center justify-center min-h-screen flex-col text-center p-4">
                 <h2 className="text-3xl font-bold mb-4">Something went wrong!</h2>
                 <p className="text-slate-600 mb-8 max-w-md">
-                    A critical error occurred. Our engineering team has been notified.
+                    A critical error occurred. Please try again.
                 </p>
                 <Button onClick={() => reset()} variant="default">
                     Try again

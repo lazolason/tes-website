@@ -1,11 +1,14 @@
+import { buildMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import FadeIn from "@/components/FadeIn";
 
-export const metadata: Metadata = {
-  title: "Corporate Governance | Mexel Energy Sustain",
-  description:
-    "Legal notices, corporate identity, and engineering disclaimers for Mexel Energy Sustain (Pty) Ltd.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Legal & Corporate Governance | Mexel Energy Sustain",
+  description: "Legal notices, corporate identity, and engineering disclaimers for Mexel Energy Sustain (Pty) Ltd.",
+  path: "/legal/",
+  socialTitle: "Legal & Corporate Governance | Mexel Energy Sustain",
+  socialDescription: "Legal notices, corporate identity, and engineering disclaimers for Mexel Energy Sustain (Pty) Ltd.",
+});
 
 export default function LegalPage() {
   return (

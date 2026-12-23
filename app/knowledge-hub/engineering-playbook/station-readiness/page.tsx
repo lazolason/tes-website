@@ -1,19 +1,17 @@
+import { buildMetadata } from "@/lib/seo";
 import FadeIn from "@/components/FadeIn";
 import PlaybookBreadcrumbs from "@/components/PlaybookBreadcrumbs";
 import PlaybookNavigation from "@/components/PlaybookNavigation";
 import ProtocolCTA from "@/components/ProtocolCTA";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Station Readiness & Limits | Engineering Playbook",
-  description:
-    "Readiness checklist, operating limits, and red flags before TES pilots or rollouts.",
-  openGraph: {
-    title: "Station Readiness & Limits | Engineering Playbook",
-    description:
-      "Readiness checklist, operating limits, and red flags before TES pilots or rollouts.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Station Readiness & Limits | TES Playbook",
+  description: "Readiness checklist, operating limits, and red flags before TES pilots or rollouts.",
+  path: "/knowledge-hub/engineering-playbook/station-readiness/",
+  socialTitle: "Station Readiness & Limits | Engineering Playbook",
+  socialDescription: "Readiness checklist, operating limits, and red flags before TES pilots or rollouts.",
+});
 
 export default function StationReadinessPage() {
   return (
@@ -21,7 +19,7 @@ export default function StationReadinessPage() {
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-20">
           <PlaybookBreadcrumbs />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700">
             Station Readiness & Limits
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">

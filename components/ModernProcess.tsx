@@ -40,7 +40,7 @@ export default function ModernProcess() {
                             >
                                 <div className={cn(
                                     'flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-colors',
-                                    activeStep === index ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'
+                                    activeStep === index ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'
                                 )}>
                                     {step.number}
                                 </div>

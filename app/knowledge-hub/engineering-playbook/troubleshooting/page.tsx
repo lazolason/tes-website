@@ -1,19 +1,17 @@
+import { buildMetadata } from "@/lib/seo";
 import FadeIn from "@/components/FadeIn";
 import PlaybookBreadcrumbs from "@/components/PlaybookBreadcrumbs";
 import PlaybookNavigation from "@/components/PlaybookNavigation";
 import ProtocolCTA from "@/components/ProtocolCTA";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Troubleshooting | Engineering Playbook",
-  description:
-    "Field troubleshooting guide for flat or noisy data, including diagnostic signals and corrective actions.",
-  openGraph: {
-    title: "Troubleshooting | Engineering Playbook",
-    description:
-      "Field troubleshooting guide for flat or noisy data, including diagnostic signals and corrective actions.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Troubleshooting | TES Engineering Playbook",
+  description: "Field troubleshooting guide for flat or noisy data, including diagnostic signals and corrective actions.",
+  path: "/knowledge-hub/engineering-playbook/troubleshooting/",
+  socialTitle: "Troubleshooting | Engineering Playbook",
+  socialDescription: "Field troubleshooting guide for flat or noisy data, including diagnostic signals and corrective actions.",
+});
 
 export default function TroubleshootingPage() {
   return (
@@ -21,7 +19,7 @@ export default function TroubleshootingPage() {
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-20">
           <PlaybookBreadcrumbs />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700">
             Troubleshooting
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">

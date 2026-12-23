@@ -7,7 +7,7 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default: "bg-emerald-600 text-white hover:bg-emerald-500 shadow-lg shadow-emerald-900/20",
+                default: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-lg shadow-emerald-900/20",
                 destructive:
                     "bg-red-500 text-white hover:bg-red-600 dark:hover:bg-red-600",
                 outline:
@@ -33,18 +33,28 @@ const buttonVariants = cva(
 
 export interface ButtonProps
     extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+        VariantProps<typeof buttonVariants> {
     asChild?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ className, variant, size, asChild = false, ...props }, ref) => {
+    ({ className, variant, size, asChild = false, children, ...props }, ref) => {
+        const classes = cn(buttonVariants({ variant, size }), className)
+
+        if (asChild && React.isValidElement<{ className?: string }>(children)) {
+            // Render the child element directly (for example a Next.js Link)
+            // instead of nesting an anchor inside a button.
+            return React.cloneElement(children, {
+                ...props,
+                className: cn(classes, children.props.className),
+                ref,
+            } as React.Attributes & { className?: string; ref?: React.Ref<HTMLButtonElement> })
+        }
+
         return (
-            <button
-                className={cn(buttonVariants({ variant, size, className }))}
-                ref={ref}
-                {...props}
-            />
+            <button className={classes} ref={ref} {...props}>
+                {children}
+            </button>
         )
     }
 )

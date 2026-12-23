@@ -1,17 +1,15 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Advanced Engineering Reference | TES",
-  description:
-    "Deep-dive engineering reference for TES: dosing theory, chemistry interactions, data interpretation, and pilot review guidance.",
-  openGraph: {
-    title: "Advanced Engineering Reference | Mexel Energy Sustain",
-    description:
-      "Deep-dive engineering reference for TES: dosing theory, chemistry interactions, data interpretation, and pilot review guidance.",
-  },
-};
+  description: "Deep-dive engineering reference for TES: dosing theory, chemistry interactions, data interpretation, and pilot review guidance.",
+  path: "/knowledge-hub/advanced-engineering/",
+  socialTitle: "Advanced Engineering Reference | Mexel Energy Sustain",
+  socialDescription: "Deep-dive engineering reference for TES: dosing theory, chemistry interactions, data interpretation, and pilot review guidance.",
+});
 
 export default function AdvancedEngineeringPage() {
   return (
@@ -19,7 +17,7 @@ export default function AdvancedEngineeringPage() {
       {/* Hero */}
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
             Advanced Engineering Reference
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
@@ -78,7 +76,7 @@ export default function AdvancedEngineeringPage() {
                 </p>
                 <Link
                   href="/knowledge-hub/engineering-playbook/troubleshooting"
-                  className="mt-4 inline-flex text-sm font-semibold text-brand-500 hover:text-brand-900"
+                  className="mt-4 inline-flex text-sm font-semibold text-emerald-700 hover:text-brand-900"
                 >
                   Go to Troubleshooting →
                 </Link>
@@ -94,7 +92,7 @@ export default function AdvancedEngineeringPage() {
                 </p>
                 <Link
                   href="/knowledge-hub/engineering-playbook/station-readiness"
-                  className="mt-4 inline-flex text-sm font-semibold text-brand-500 hover:text-brand-900"
+                  className="mt-4 inline-flex text-sm font-semibold text-emerald-700 hover:text-brand-900"
                 >
                   Go to Readiness →
                 </Link>
@@ -109,7 +107,7 @@ export default function AdvancedEngineeringPage() {
                 </p>
                 <Link
                   href="/knowledge-hub/engineering-playbook/safety-compliance"
-                  className="mt-4 inline-flex text-sm font-semibold text-brand-500 hover:text-brand-900"
+                  className="mt-4 inline-flex text-sm font-semibold text-emerald-700 hover:text-brand-900"
                 >
                   Go to Safety & Compliance →
                 </Link>
@@ -123,7 +121,7 @@ export default function AdvancedEngineeringPage() {
                 </p>
                 <Link
                   href="/knowledge-hub/engineering-playbook/protocol"
-                  className="mt-4 inline-flex text-sm font-semibold text-brand-500 hover:text-brand-900"
+                  className="mt-4 inline-flex text-sm font-semibold text-emerald-700 hover:text-brand-900"
                 >
                   Go to Protocol Overview →
                 </Link>
@@ -347,7 +345,7 @@ export default function AdvancedEngineeringPage() {
                   </Link>
                   <Link
                     href="/knowledge-hub"
-                    className="inline-flex items-center justify-center text-sm font-semibold text-brand-500 hover:text-brand-900"
+                    className="inline-flex items-center justify-center text-sm font-semibold text-emerald-700 hover:text-brand-900"
                   >
                     Back to Knowledge Hub →
                   </Link>

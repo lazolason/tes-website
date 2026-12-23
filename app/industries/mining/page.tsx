@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
@@ -6,16 +7,13 @@ import { ArrowRightIcon } from "@/components/icons/NavIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "Mining & Minerals | Industries",
-  description:
-    "TES and Mexel®432 for mining operations: cleaner heat exchangers, reduced downtime, better cooling performance under variable loads.",
-  openGraph: {
-    title: "Mining & Minerals Solutions | Mexel Energy Sustain",
-    description:
-      "Cooling-water treatment for mines, concentrators and minerals processing facilities.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Mining & Minerals | Mexel Energy Sustain",
+  description: "TES and Mexel®432 for mining operations: cleaner heat exchangers, reduced downtime, better cooling performance under variable loads.",
+  path: "/industries/mining/",
+  socialTitle: "Mining & Minerals Solutions | Mexel Energy Sustain",
+  socialDescription: "Cooling-water treatment for mines, concentrators and minerals processing facilities.",
+});
 
 export default function MiningPage() {
   return (

@@ -1,106 +1,147 @@
 #!/usr/bin/env node
 /**
- * Image Optimization Script
- * Compresses PNG/JPG images in the public directory using sharp
- * Run with: node scripts/optimize-images.js
+ * Image optimisation and responsive variant generator for static export.
+ *
+ * Run with: npm run optimize-images
+ *
+ * 1. Recompresses oversized raster images in public/ in place (same filenames).
+ * 2. Generates WebP variants for images rendered through next/image using the
+ *    custom loader in lib/imageLoader.ts.
  */
-
 const sharp = require('sharp');
 const fs = require('fs');
+const fsp = require('fs/promises');
 const path = require('path');
 
 const PUBLIC_DIR = path.join(__dirname, '../public');
-const TARGET_SIZES = {
-  // Large images should be < 300KB
-  large: { maxWidth: 1920, quality: 85 },
-  // Medium images should be < 200KB
-  medium: { maxWidth: 1200, quality: 80 },
-  // Logos should be < 100KB
-  logo: { maxWidth: 600, quality: 90 },
-};
+const RESPONSIVE_DIR = path.join(PUBLIC_DIR, 'images/responsive');
 
-async function optimizeImage(filePath, config) {
+const WIDTHS = [160, 320, 480, 768, 1280, 1920];
+
+// Keep in sync with the images rendered through <Image> components.
+const RESPONSIVE_SOURCES = [
+  'power-gen.webp',
+  'mining-vertical.webp',
+  'hvac-vertical.webp',
+  'control-room.webp',
+  'industrial-plant.webp',
+  'dosing-skid.webp',
+  'iot-dashboard.webp',
+  'verification.webp',
+  'power-station-clean.webp',
+  'power-energy-v2.webp',
+  'mining-v2.webp',
+  'schematics/data-centre-v2.webp',
+  'cooling-loop-schematic.webp',
+  'biofilm-texture.webp',
+  'dosing-controller-internal.jpg',
+  'dosing-site-setup.jpg',
+  'images/hero/before-fouled-tubes-v3.webp',
+  'images/hero/after-clean-tubes-v3.webp',
+];
+
+const MAX_WIDTH = 1600;
+
+async function walk(dir) {
+  const entries = await fsp.readdir(dir, { withFileTypes: true });
+  const files = [];
+
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await walk(fullPath)));
+    } else {
+      files.push(fullPath);
+    }
+  }
+
+  return files;
+}
+
+async function optimiseInPlace(filePath) {
   const ext = path.extname(filePath).toLowerCase();
-  const fileName = path.basename(filePath);
+  const relative = path.relative(PUBLIC_DIR, filePath).replaceAll(path.sep, '/');
 
-  if (!['.png', '.jpg', '.jpeg'].includes(ext)) {
+  if (relative.startsWith('images/responsive/')) return;
+  if (!['.webp', '.jpg', '.jpeg', '.png'].includes(ext)) return;
+
+  const before = await fsp.stat(filePath);
+  // Leave small assets and icons untouched.
+  if (before.size < 60 * 1024) return;
+  if (ext === '.png' && !relative.startsWith('og/')) return;
+
+  let pipeline = sharp(filePath).rotate();
+  const meta = await pipeline.metadata();
+
+  if (meta.width && meta.width > MAX_WIDTH) {
+    pipeline = pipeline.resize({ width: MAX_WIDTH, withoutEnlargement: true });
+  }
+
+  if (ext === '.webp') {
+    pipeline = pipeline.webp({ quality: 72, effort: 6 });
+  } else if (ext === '.png') {
+    // Open Graph cards: palette PNG keeps broad social-network support while
+    // cutting size significantly.
+    pipeline = pipeline.png({ compressionLevel: 9, palette: true, quality: 85, effort: 7 });
+  } else {
+    pipeline = pipeline.jpeg({ quality: 76, mozjpeg: true, progressive: true });
+  }
+
+  const output = await pipeline.toBuffer();
+  if (output.length < before.size * 0.95) {
+    await fsp.writeFile(filePath, output);
+    console.log(
+      `  optimised ${relative}: ${Math.round(before.size / 1024)} KB -> ${Math.round(output.length / 1024)} KB`,
+    );
+  }
+}
+
+async function generateResponsive(sourceRelative) {
+  const sourcePath = path.join(PUBLIC_DIR, sourceRelative);
+  if (!fs.existsSync(sourcePath)) {
+    console.warn(`  skip missing source ${sourceRelative}`);
     return;
   }
 
-  const stats = fs.statSync(filePath);
-  const sizeMB = (stats.size / 1024 / 1024).toFixed(2);
+  const parsed = path.parse(sourceRelative);
+  const outDir = path.join(RESPONSIVE_DIR, parsed.dir);
+  await fsp.mkdir(outDir, { recursive: true });
 
-  console.log(`📸 Processing: ${fileName} (${sizeMB}MB)`);
+  const meta = await sharp(sourcePath).metadata();
+  const sourceWidth = meta.width || MAX_WIDTH;
+  let total = 0;
 
-  try {
-    const image = sharp(filePath);
-    const metadata = await image.metadata();
-
-    // Resize if needed
-    if (metadata.width > config.maxWidth) {
-      image.resize(config.maxWidth, null, {
-        withoutEnlargement: true,
-        fit: 'inside',
-      });
-    }
-
-    // Convert PNG to WebP for better compression
-    if (ext === '.png' && !fileName.includes('logo')) {
-      const webpPath = filePath.replace(/\.png$/, '.webp');
-      await image
-        .webp({ quality: config.quality, effort: 6 })
-        .toFile(webpPath);
-
-      const webpStats = fs.statSync(webpPath);
-      const webpSizeMB = (webpStats.size / 1024 / 1024).toFixed(2);
-      console.log(`  ✅ Created WebP: ${path.basename(webpPath)} (${webpSizeMB}MB)`);
-    }
-
-    // Optimize original format
-    const outputPath = filePath.replace(/\.(png|jpg|jpeg)$/, '.optimized$&');
-
-    if (ext === '.png') {
-      await image.png({ quality: config.quality, compressionLevel: 9 }).toFile(outputPath);
-    } else {
-      await image.jpeg({ quality: config.quality, mozjpeg: true }).toFile(outputPath);
-    }
-
-    const optimizedStats = fs.statSync(outputPath);
-    const optimizedSizeMB = (optimizedStats.size / 1024 / 1024).toFixed(2);
-    const savings = ((1 - optimizedStats.size / stats.size) * 100).toFixed(1);
-
-    console.log(`  ✅ Optimized: ${optimizedSizeMB}MB (${savings}% smaller)`);
-
-    // Replace original with optimized version
-    fs.renameSync(outputPath, filePath);
-
-  } catch (error) {
-    console.error(`  ❌ Error processing ${fileName}:`, error.message);
+  for (const width of WIDTHS) {
+    const targetWidth = Math.min(width, sourceWidth);
+    const outFile = path.join(outDir, `${parsed.name}-${width}.webp`);
+    await sharp(sourcePath)
+      .resize({ width: targetWidth, withoutEnlargement: true })
+      .webp({ quality: 72, effort: 5 })
+      .toFile(outFile);
+    total += (await fsp.stat(outFile)).size;
   }
+
+  console.log(
+    `  variants ${sourceRelative}: ${WIDTHS.length} widths, ${Math.round(total / 1024)} KB total`,
+  );
 }
 
-async function optimizeDirectory() {
-  const files = fs.readdirSync(PUBLIC_DIR);
-
-  console.log('🚀 Starting image optimization...\n');
-
+async function main() {
+  console.log('Optimising raster images in public/ ...');
+  const files = await walk(PUBLIC_DIR);
   for (const file of files) {
-    const filePath = path.join(PUBLIC_DIR, file);
-
-    if (!fs.statSync(filePath).isFile()) continue;
-
-    // Determine config based on file name
-    let config = TARGET_SIZES.large;
-    if (file.toLowerCase().includes('logo')) {
-      config = TARGET_SIZES.logo;
-    } else if (file.match(/vertical|thumb|avatar/i)) {
-      config = TARGET_SIZES.medium;
-    }
-
-    await optimizeImage(filePath, config);
+    await optimiseInPlace(file);
   }
 
-  console.log('\n✨ Image optimization complete!');
+  console.log('Generating responsive variants for <Image> assets ...');
+  for (const source of RESPONSIVE_SOURCES) {
+    await generateResponsive(source);
+  }
+
+  console.log('Done.');
 }
 
-optimizeDirectory().catch(console.error);
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

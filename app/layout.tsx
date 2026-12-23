@@ -32,10 +32,7 @@ export const metadata: Metadata = {
     template: '%s | Mexel Energy Sustain',
   },
   description:
-    'Thermal Efficiency Solutions for Power Generation & Heavy Industry. TES combines Mexel®432 technology, IoT dosing, and verification to improve condenser performance.',
-  alternates: {
-    canonical: '/',
-  },
+    'Thermal Efficiency Solutions for power generation and heavy industry. TES combines Mexel®432 chemistry, IoT dosing and verification for condenser performance.',
   keywords: [
     'TES',
     'Thermal Efficiency Solution',
@@ -69,17 +66,6 @@ export const metadata: Metadata = {
     description:
       'TES combines Mexel®432 chemistry, IoT dosing and cooling-water data to improve condenser performance.',
     images: [defaultSocialImage.url],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
   icons: {
     icon: '/favicon.ico',
@@ -133,9 +119,9 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Navbar />
-        <main id="main-content" className="min-h-screen">
+        <div id="main-content" tabIndex={-1} className="min-h-screen">
           <PageTransition>{children}</PageTransition>
-        </main>
+        </div>
         <FloatingCTA />
         <Footer />
       </body>

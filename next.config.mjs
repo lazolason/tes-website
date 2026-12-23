@@ -15,7 +15,13 @@ const nextConfig = {
   trailingSlash: true, // Add trailing slashes for Apache compatibility
   reactStrictMode: true,
   images: {
-    unoptimized: true, // Required for static export
+    // Static export cannot run the Next.js image optimiser on request, so use
+    // a custom loader that serves pre-built responsive WebP variants created
+    // by `npm run optimize-images`.
+    loader: "custom",
+    loaderFile: "./lib/imageLoader.ts",
+    deviceSizes: [480, 768, 1280, 1920],
+    imageSizes: [160, 320],
   },
 }
 

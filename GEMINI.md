@@ -1,46 +1,40 @@
 # Project Context: Mexel Energy Sustain Website
 
 ## Overview
-This is a **Next.js 14** web application built with **TypeScript** and **Tailwind CSS**. It serves as a marketing website for "Mexel Energy Sustain" (TES), focusing on cooling-water efficiency solutions.
 
-## Architecture & Technology Stack
-*   **Framework:** Next.js 14 (App Router)
-*   **Language:** TypeScript
-*   **Styling:** Tailwind CSS
-*   **CMS Status:** **Inactive**.
-    *   The project structure includes directories for Sanity CMS (`schemas/`, `lib/sanity.queries.ts`), and the `README.md` references it.
-    *   However, `lib/sanity.queries.ts` is explicitly stubbed out, the `app/studio` directory is empty, and `package.json` lacks Sanity dependencies.
-    *   All content currently rendered on the site is **static** (hardcoded in `.tsx` files).
+Next.js 15 (App Router) marketing website for Mexel Energy Sustain (TES), built with TypeScript and Tailwind CSS. The site is a static export (`output: 'export'`) deployed to Afrihost. Content is static in `.tsx` files; there is no active CMS.
+
+## Technology
+
+- Next.js 15, React 19, TypeScript (strict), Tailwind CSS
+- Node.js 20 or newer
+- Static export to `out/`; preview with `npm run preview:export:serve` (http://127.0.0.1:3301)
+- Image pipeline: `npm run optimize-images` plus custom loader `lib/imageLoader.ts`
 
 ## Key Directories
-*   `app/`: Contains the App Router pages and layouts.
-    *   `app/page.tsx`: The main homepage, containing static marketing content.
-    *   `app/layout.tsx`: Root layout with Navbar, Footer, and metadata.
-    *   `app/api/`: API routes (e.g., `contact/route.ts`).
-*   `components/`: Reusable React components (e.g., `Navbar.tsx`, `Footer.tsx`, `AnimatedStats.tsx`).
-*   `public/`: Static assets (images, PDFs, icons).
-*   `schemas/`: Sanity CMS schema definitions (currently unused/reference only).
 
-## Development Workflow
+- `app/` - App Router pages, layouts, sitemap, robots and the dev-only contact API route.
+- `components/` - Shared components, including `company-profile/`.
+- `lib/` - `seo.ts` (metadata helper), `imageLoader.ts`, `analytics.ts`, `navigation.ts`, `data.ts`.
+- `public/` - Static assets copied as-is (`.htaccess`, `contact.php`, `forms/contact.php`, images, icons).
+- `scripts/` - Image optimisation, asset inventory, preview server and smoke tests.
+- `.github/workflows/` - pa11y/axe and Lighthouse CI.
 
-### Prerequisites
-*   Node.js (LTS version recommended)
-*   npm
+## Commands
 
-### Commands
-*   **Install Dependencies:** `npm install`
-*   **Run Development Server:** `npm run dev` (Runs on `localhost:3000`)
-*   **Build for Production:** `npm run build`
-*   **Start Production Server:** `npm start`
-*   **Linting:** `npm run lint`
+- `npm install`
+- `npm run dev`
+- `npm run build`
+- `npm run preview:export:serve` / `npm start`
+- `npm run lint`
+- `npm run typecheck`
+- `npm run test:smoke`
+- `npm run optimize-images`
 
 ## Conventions
-*   **Routing:** File-system based routing via the `app/` directory.
-*   **Styling:** Utility-first CSS using Tailwind. Avoid custom CSS files where possible; use `app/globals.css` for global overrides.
-*   **Components:** Functional components using TypeScript interfaces for props.
 
-## Active Sprint: UI/UX Modernization
-*   [x] **Hero Section:** Implement interactive "Before/After" slider to replace static image.
-*   [x] **Process Section:** Convert static 4-step process image into responsive, scroll-triggered React component.
-*   [x] **Navigation:** Implement Mega Menu for better discovery of industries and resources.
-*   [x] **Visuals:** Add dynamic background/mesh gradient to Hero section.
+- Every page uses `buildMetadata` from `lib/seo.ts` for canonical, Open Graph and Twitter metadata. Never add a canonical URL to the root layout.
+- Do not add a root `<main>` in `app/layout.tsx`; each page provides its own `<main>`.
+- Production contact form is PHP (`public/forms/contact.php`); verify reCAPTCHA server-side whenever a secret is configured and rate-limit on `REMOTE_ADDR`.
+- This is the MES/TES cooling-water lane only. Do not add boiler or steam-side offers here.
+- CI runs accessibility and Lighthouse checks on pull requests via `.github/workflows/`.

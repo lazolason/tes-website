@@ -1,19 +1,17 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import PlaybookBreadcrumbs from "@/components/PlaybookBreadcrumbs";
 import PlaybookNavigation from "@/components/PlaybookNavigation";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Engineering Playbook | TES",
-  description:
-    "Engineering playbook for TES deployment: fundamentals, protocols, dosing overview, readiness limits, troubleshooting, and compliance references.",
-  openGraph: {
-    title: "Engineering Playbook | Mexel Energy Sustain",
-    description:
-      "Technical playbook for TES: fundamentals, protocols, dosing overview, readiness limits, troubleshooting, and compliance references.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Engineering Playbook | Mexel Energy Sustain",
+  description: "Engineering playbook for TES deployment: fundamentals, protocols, dosing overview, readiness limits, troubleshooting and compliance references.",
+  path: "/knowledge-hub/engineering-playbook/",
+  socialTitle: "Engineering Playbook | Mexel Energy Sustain",
+  socialDescription: "Technical playbook for TES: fundamentals, protocols, dosing overview, readiness limits, troubleshooting, and compliance references.",
+});
 
 const sections = [
   {
@@ -66,7 +64,7 @@ export default function EngineeringPlaybookIndexPage() {
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-20">
           <PlaybookBreadcrumbs />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700">
             Engineering Playbook
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
@@ -100,7 +98,7 @@ export default function EngineeringPlaybookIndexPage() {
                 >
                   <div>
                     <div className="flex items-center gap-3">
-                      <h2 className="text-lg font-semibold text-gray-900 group-hover:text-brand-500">
+                      <h2 className="text-lg font-semibold text-gray-900 group-hover:text-emerald-700">
                         {section.title}
                       </h2>
                       <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-600">
@@ -111,7 +109,7 @@ export default function EngineeringPlaybookIndexPage() {
                       {section.description}
                     </p>
                   </div>
-                  <span className="mt-6 text-sm font-semibold text-brand-500">
+                  <span className="mt-6 text-sm font-semibold text-emerald-700">
                     Open section →
                   </span>
                 </Link>

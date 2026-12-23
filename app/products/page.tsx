@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import SystemHeader from "@/components/SystemHeader";
@@ -37,29 +38,14 @@ const productSocialImage = {
   alt: "Mexel 432 product catalog social preview",
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Products | Mexel®432",
-  description:
-    "Product catalog for Mexel®432 cooling-water emulsion, the TES consumable used with controlled dosing and traceable engineering review.",
-  alternates: {
-    canonical: "/products/",
-  },
-  openGraph: {
-    type: "website",
-    url: "/products/",
-    title: "Products | Mexel Energy Sustain",
-    description:
-      "Mexel®432 cooling-water emulsion supply, dosing context, and product documentation for TES deployments.",
-    images: [productSocialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Products | Mexel®432",
-    description:
-      "Mexel®432 cooling-water emulsion supply, dosing context, and product documentation for TES deployments.",
-    images: [productSocialImage.url],
-  },
-};
+  description: "Product catalog for Mexel®432 cooling-water emulsion, the TES consumable used with controlled dosing and traceable engineering review.",
+  path: "/products/",
+  socialTitle: "Products | Mexel Energy Sustain",
+  socialDescription: "Mexel®432 cooling-water emulsion supply, dosing context, and product documentation for TES deployments.",
+  image: productSocialImage,
+});
 
 export default function ProductsPage() {
   return (

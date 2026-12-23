@@ -1,36 +1,17 @@
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Kriel Power Station RT&D Evidence | TES",
+export const metadata: Metadata = buildMetadata({
+  title: "Kriel Unit 6 RT&D Evidence | TES Case Study",
   description: "Prior Eskom RT&D evidence from Kriel Power Station Unit 6 (2018) documenting Mexel®432 cooling-water treatment observations.",
-  alternates: {
-    canonical: "/knowledge-hub/case-studies/kriel/",
-  },
-  openGraph: {
-    type: "article",
-    url: "/knowledge-hub/case-studies/kriel/",
-    title: "Kriel Power Station RT&D Evidence | TES",
-    description:
-      "Prior Eskom RT&D evidence from Kriel Power Station Unit 6 documenting Mexel®432 cooling-water treatment observations.",
-    images: [
-      {
-        url: "/og/case-studies.png",
-        width: 1200,
-        height: 630,
-        alt: "Kriel Power Station RT&D evidence case study social preview",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Kriel Power Station RT&D Evidence | TES",
-    description:
-      "Prior Eskom RT&D evidence from Kriel Power Station Unit 6 documenting Mexel®432 cooling-water treatment observations.",
-    images: ["/og/case-studies.png"],
-  },
-};
+  path: "/knowledge-hub/case-studies/kriel/",
+  socialTitle: "Kriel Power Station RT&D Evidence | TES",
+  socialDescription: "Prior Eskom RT&D evidence from Kriel Power Station Unit 6 documenting Mexel®432 cooling-water treatment observations.",
+  image: { url: "/og/case-studies.png", width: 1200, height: 630, alt: "Kriel Power Station RT&D evidence case study social preview" },
+  type: "article",
+});
 
 export default function KrielCaseStudyPage() {
   const jsonLd = {

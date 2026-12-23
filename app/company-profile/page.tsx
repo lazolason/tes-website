@@ -1,49 +1,29 @@
-'use client'
+import { buildMetadata } from "@/lib/seo";
+import CompanyProfileContent from "@/components/company-profile/CompanyProfileContent";
+import "./company-profile.css";
 
-import { useEffect } from 'react'
-import { trackCompanyProfileOpen } from '@/lib/analytics'
+const companyProfileImage = {
+  url: "/og/company-profile.png",
+  width: 1200,
+  height: 630,
+  alt: "Mexel Energy Sustain company profile social preview",
+};
 
-const PROFILE_URL = '/company-profile-static/index.html'
+export const metadata = buildMetadata({
+  title: "Company Profile | Mexel Energy Sustain",
+  description:
+    "Interactive company profile covering TES methodology, deployment model and the engineering case for Mexel(R)432 in heavy industry.",
+  path: "/company-profile/",
+  image: companyProfileImage,
+  socialTitle: "Company Profile | Mexel Energy Sustain",
+  socialDescription:
+    "Explore the Mexel Energy Sustain company profile, including TES methodology, deployment model and engineering positioning.",
+});
 
 export default function CompanyProfilePage() {
-  useEffect(() => {
-    const redirectTimer = window.setTimeout(() => {
-      try {
-        window.location.replace(PROFILE_URL)
-      } catch (e) {
-        console.error('Company profile redirect failed:', e)
-      }
-    }, 150)
-
-    try {
-      trackCompanyProfileOpen('company_profile_route')
-    } catch (e) {
-      console.error('Company profile tracking failed:', e)
-    }
-
-    return () => window.clearTimeout(redirectTimer)
-  }, [])
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
-      <div className="text-center max-w-2xl px-6">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-emerald-600 mx-auto mb-8"></div>
-        <h1 className="text-3xl font-bold text-slate-900 mb-4">Loading Company Profile...</h1>
-        <p className="text-slate-700 mb-8">
-          Redirecting you to the interactive company profile.
-        </p>
-        <p className="text-sm text-slate-600">
-          If you are not redirected automatically, <a href={PROFILE_URL} className="text-emerald-600 hover:underline font-semibold">click here</a>.
-        </p>
-        <noscript>
-          <p className="mt-4 text-sm text-slate-600">
-            JavaScript is disabled. Open the{' '}
-            <a href={PROFILE_URL} className="text-emerald-600 hover:underline font-semibold">
-              company profile directly
-            </a>.
-          </p>
-        </noscript>
-      </div>
+    <div className="bg-white pt-14 sm:pt-16 md:pt-20">
+      <CompanyProfileContent />
     </div>
-  )
+  );
 }

@@ -1,19 +1,17 @@
+import { buildMetadata } from "@/lib/seo";
 import FadeIn from "@/components/FadeIn";
 import PlaybookBreadcrumbs from "@/components/PlaybookBreadcrumbs";
 import PlaybookNavigation from "@/components/PlaybookNavigation";
 import ProtocolCTA from "@/components/ProtocolCTA";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "IoT Dosing Overview | Engineering Playbook",
-  description:
-    "Overview of TES dosing architecture, telemetry, and fail-safe controls. Full dosing pack available on request.",
-  openGraph: {
-    title: "IoT Dosing Overview | Engineering Playbook",
-    description:
-      "Overview of TES dosing architecture, telemetry, and fail-safe controls. Full dosing pack available on request.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "IoT Dosing | TES Engineering Playbook",
+  description: "Overview of TES dosing architecture, telemetry, and fail-safe controls. Full dosing pack available on request.",
+  path: "/knowledge-hub/engineering-playbook/iot-dosing/",
+  socialTitle: "IoT Dosing Overview | Engineering Playbook",
+  socialDescription: "Overview of TES dosing architecture, telemetry, and fail-safe controls. Full dosing pack available on request.",
+});
 
 export default function IoTDosingOverviewPage() {
   return (
@@ -21,7 +19,7 @@ export default function IoTDosingOverviewPage() {
       <section className="border-b bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-20">
           <PlaybookBreadcrumbs />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-500">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700">
             IoT Dosing Overview
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">

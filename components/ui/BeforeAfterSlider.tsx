@@ -103,7 +103,7 @@ export default function BeforeAfterSlider({
     return (
         <div
             ref={containerRef}
-            className={`relative h-full w-full select-none overflow-hidden cursor-ew-resize group ${className}`}
+            className={`relative h-full w-full touch-pan-y select-none overflow-hidden cursor-ew-resize group ${className}`}
             onMouseMove={onMouseMove}
             onTouchMove={onTouchMove}
             onMouseDown={onMouseDown}
@@ -169,6 +169,7 @@ export default function BeforeAfterSlider({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.round(sliderPosition)}
+                aria-valuetext={`${Math.round(sliderPosition)} percent before image visible`}
                 tabIndex={0}
                 onKeyDown={handleKeyDown}
             >

@@ -1,7 +1,7 @@
 /**
  * One-off favicon generator.
  *
- * Source: public/logonew.png (600x600, square, on-brand).
+ * Source: scripts/assets/logonew.png (600x600, square, on-brand).
  * Output: public/apple-touch-icon.png (180x180)
  *         public/favicon.ico         (16/32/48 multi-size)
  *
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const SOURCE = join(projectRoot, 'public', 'logonew.png');
+const SOURCE = join(projectRoot, 'scripts', 'assets', 'logonew.png');
 const PUBLIC = join(projectRoot, 'public');
 
 const ICO_SIZES = [16, 32, 48];

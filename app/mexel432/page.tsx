@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,29 +34,14 @@ const mexelProductSocialImage = {
   alt: "Mexel 432 product data sheet social preview",
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Mexel®432 Product Specifications",
-  description:
-    "Technical overview for Mexel®432: a filming polyamine emulsion used in industrial cooling-water treatment programs.",
-  alternates: {
-    canonical: "/mexel432/",
-  },
-  openGraph: {
-    type: "website",
-    url: "/mexel432/",
-    title: "Mexel®432 | Technical Data Sheet",
-    description:
-      "Filming amine emulsion specifications, dosing parameters, and SDS/TDS review notes.",
-    images: [mexelProductSocialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mexel®432 | Technical Data Sheet",
-    description:
-      "Filming amine emulsion specifications, dosing parameters, and SDS/TDS review notes.",
-    images: [mexelProductSocialImage.url],
-  },
-};
+  description: "Technical overview for Mexel®432: a filming polyamine emulsion used in industrial cooling-water treatment programs.",
+  path: "/mexel432/",
+  socialTitle: "Mexel®432 | Technical Data Sheet",
+  socialDescription: "Filming amine emulsion specifications, dosing parameters, and SDS/TDS review notes.",
+  image: mexelProductSocialImage,
+});
 
 const comparisonRows = [
   {

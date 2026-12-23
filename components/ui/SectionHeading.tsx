@@ -10,6 +10,8 @@ interface SectionHeadingProps {
     centered?: boolean;
     className?: string;
     dark?: boolean;
+    /** Use h1 when this heading is the page's main heading. */
+    titleAs?: 'h1' | 'h2';
 }
 
 export default function SectionHeading({
@@ -19,6 +21,7 @@ export default function SectionHeading({
     centered = false,
     className,
     dark = false,
+    titleAs: TitleTag = 'h2',
 }: SectionHeadingProps) {
     return (
         <FadeIn>
@@ -41,14 +44,14 @@ export default function SectionHeading({
                         {tag}
                     </span>
                 )}
-                <h2
+                <TitleTag
                     className={cn(
                         'text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6 leading-[1.1]',
                         dark ? 'text-white' : 'text-slate-900'
                     )}
                 >
                     {title}
-                </h2>
+                </TitleTag>
                 {description && (
                     <p
                         className={cn(

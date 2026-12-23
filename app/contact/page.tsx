@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import SystemHeader from "../../components/SystemHeader";
 import { trackContactFormError, trackContactFormSuccess } from "@/lib/analytics";
@@ -50,6 +50,8 @@ export default function ContactPage() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const nextTopic = new URLSearchParams(window.location.search).get("topic")?.trim() ?? "";
@@ -83,6 +85,11 @@ export default function ContactPage() {
     }
 
     setErrors(newErrors);
+    if (newErrors.name) {
+      nameInputRef.current?.focus();
+    } else if (newErrors.email) {
+      emailInputRef.current?.focus();
+    }
     return Object.keys(newErrors).length === 0;
   };
 
@@ -108,7 +115,6 @@ export default function ContactPage() {
     const submissionTopic = formData.topic || topic || formData.interest || "Unspecified";
     const payload = {
       ...formData,
-      recaptcha_required: RECAPTCHA_SITE_KEY ? "1" : "",
       recaptchaResponse,
     };
 
@@ -192,7 +198,7 @@ export default function ContactPage() {
             {/* Enquiry form */}
             <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
               {status === "success" ? (
-                <div className="py-8 text-center">
+                <div className="py-8 text-center" role="status" aria-live="polite">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100">
                     <svg
                       className="h-6 w-6 text-emerald-600"
@@ -242,7 +248,7 @@ export default function ContactPage() {
                   )}
 
                   {errors.general && (
-                    <div className="mt-4 rounded-md bg-red-50 p-3">
+                    <div className="mt-4 rounded-md bg-red-50 p-3" role="alert">
                       <p className="text-sm text-red-700">{errors.general}</p>
                     </div>
                   )}
@@ -252,15 +258,10 @@ export default function ContactPage() {
                     action={FORM_POST_ACTION}
                     method="post"
                     acceptCharset="UTF-8"
+                    noValidate
                     onSubmit={handleSubmit}
                   >
                     <input type="hidden" name="topic" value={formData.topic} readOnly />
-                    <input
-                      type="hidden"
-                      name="recaptcha_required"
-                      value={RECAPTCHA_SITE_KEY ? "1" : ""}
-                      readOnly
-                    />
                     <div>
                       <label className="sr-only" htmlFor="website">
                         Website
@@ -283,9 +284,14 @@ export default function ContactPage() {
                         Name <span className="text-red-500">*</span>
                       </label>
                       <input
+                        ref={nameInputRef}
                         id="name"
                         type="text"
                         name="name"
+                        autoComplete="name"
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "name-error" : undefined}
                         value={formData.name}
                         onChange={handleChange}
                         className={`mt-1 w-full rounded-md border px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 ${errors.name
@@ -295,7 +301,7 @@ export default function ContactPage() {
                         placeholder="Your name"
                       />
                       {errors.name && (
-                        <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+                        <p id="name-error" role="alert" className="mt-1 text-xs text-red-700">{errors.name}</p>
                       )}
                     </div>
 
@@ -307,6 +313,7 @@ export default function ContactPage() {
                         id="organisation"
                         type="text"
                         name="organisation"
+                        autoComplete="organization"
                         value={formData.organisation}
                         onChange={handleChange}
                         className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
@@ -319,9 +326,14 @@ export default function ContactPage() {
                         Your email <span className="text-red-500">*</span>
                       </label>
                       <input
+                        ref={emailInputRef}
                         id="email"
                         type="email"
                         name="email"
+                        autoComplete="email"
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "email-error" : undefined}
                         value={formData.email}
                         onChange={handleChange}
                         className={`mt-1 w-full rounded-md border px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 ${errors.email
@@ -331,7 +343,7 @@ export default function ContactPage() {
                         placeholder="you@example.com"
                       />
                       {errors.email && (
-                        <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+                        <p id="email-error" role="alert" className="mt-1 text-xs text-red-700">{errors.email}</p>
                       )}
                     </div>
 
@@ -356,8 +368,8 @@ export default function ContactPage() {
                         <option value="TES for cooling-water">
                           TES for cooling-water
                         </option>
-                        <option value="TES for boiler / steam-side">
-                          TES for boiler / steam-side
+                        <option value="Cooling-tower preservation">
+                          Cooling-tower preservation
                         </option>
                         <option value="Other / not sure yet">
                           Other
@@ -387,7 +399,7 @@ export default function ContactPage() {
                           data-sitekey={RECAPTCHA_SITE_KEY}
                         />
                         {errors.recaptcha && (
-                          <p className="mt-1 text-xs text-red-600">{errors.recaptcha}</p>
+                          <p role="alert" className="mt-1 text-xs text-red-700">{errors.recaptcha}</p>
                         )}
                       </div>
                     )}
