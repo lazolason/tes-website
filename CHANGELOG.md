@@ -13,7 +13,7 @@
 
 ### Changed
 - Removed the company profile page, its OG image and all links/references to it.
-- Contact page: removed the internal Afrihost mail-routing note and WhatsApp "Chat Directly" line; removed Eskom wording from the form placeholder and area-of-interest option.
+- Contact page: removed the internal Afrihost mail-routing note and WhatsApp "Chat Directly" line; removed Eskom wording from the form placeholder and area-of-interest option; renamed the Mobile label to Tel.
 - Cleaned stale docs and dead config files; archived old planning documents under `docs/archive/`.
 
 ## [Unreleased]

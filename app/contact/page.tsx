@@ -468,7 +468,7 @@ export default function ContactPage() {
 
                 {/* MOBILE */}
                 <p className="mt-3">
-                  <span className="font-semibold">Mobile:</span>{" "}
+                  <span className="font-semibold">Tel:</span>{" "}
                   <a
                     href="tel:+27794648298"
                     className="text-emerald-700 hover:text-emerald-900"

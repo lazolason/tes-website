@@ -168,6 +168,14 @@ async function runNavigationAndContactSmoke() {
       !contactPage.includes("Chat Directly"),
       "Contact page should not include the WhatsApp Chat Directly link",
     );
+    assert(
+      contactPage.includes('href="tel:+27794648298"') && contactPage.includes("Tel:"),
+      "Contact page telephone link is missing",
+    );
+    assert(
+      !contactPage.includes("Mobile:"),
+      "Contact page should label the telephone as Tel, not Mobile",
+    );
   assert(
     contactPage.includes('action="/contact.php"'),
     "Contact form is not configured to post to /contact.php",
