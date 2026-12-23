@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '../lib/utils';
 import { buttonVariants } from './ui/Button';
-import { trackCompanyProfileClick, trackEvent, trackWhatsAppClick } from '@/lib/analytics';
+import { trackEvent, trackWhatsAppClick } from '@/lib/analytics';
 
 export default function PremiumHero() {
     return (

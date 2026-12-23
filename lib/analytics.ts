@@ -56,22 +56,6 @@ export function trackWhatsAppClick(location: string): void {
   });
 }
 
-export function trackCompanyProfileClick(location: string): void {
-  trackEvent("company_profile_click", {
-    event_category: "engagement",
-    cta_location: location,
-    destination: "/company-profile",
-  });
-}
-
-export function trackCompanyProfileOpen(location: string): void {
-  trackEvent("company_profile_open", {
-    event_category: "engagement",
-    cta_location: location,
-    destination: "/company-profile/",
-  });
-}
-
 export function trackContactFormSuccess(topic: string): void {
   trackEvent("generate_lead", {
     event_category: "lead",

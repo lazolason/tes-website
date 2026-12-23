@@ -8,10 +8,12 @@
 - Hosting: added `ErrorDocument 404 /404.html`, CSP, HSTS, long-lived caching for hashed assets and explicit 404 metadata.
 - Accessibility: fixed contrast (emerald 600 override, dashboard and profile colours), nested `<main>` landmarks, missing `/industries/` H1 and home heading order; added form ARIA/live-region handling, navbar Escape/outside-click handling and focus styles; FloatingCTA is inert when hidden; slider touch panning.
 - Performance: recompressed images, added responsive WebP variants with a custom image loader, and replaced the Recharts demo with an inline SVG chart (removed Recharts dependency).
-- Content: company profile is now a native Next.js page at `/company-profile/`; the live dashboard is clearly labelled as illustrative sample data.
+- Content: the live dashboard is clearly labelled as illustrative sample data.
 - Tooling: moved CI into `.github/workflows/`, committed `package-lock.json`, updated pa11y/Lighthouse configs and alignment of `@next/bundle-analyzer`.
 
 ### Changed
+- Removed the company profile page, its OG image and all links/references to it.
+- Contact page: removed the internal Afrihost mail-routing note and WhatsApp "Chat Directly" line; removed Eskom wording from the form placeholder and area-of-interest option.
 - Cleaned stale docs and dead config files; archived old planning documents under `docs/archive/`.
 
 ## [Unreleased]

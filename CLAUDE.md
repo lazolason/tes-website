@@ -26,13 +26,12 @@ Node.js 20 or newer. Use `npm ci` when a lockfile install is needed; `package-lo
 
 ### Routing and pages
 
-App Router in `app/`. Main routes: `/`, `/mexel432/`, `/tes/`, `/applications/`, `/industries/` (with power-energy, mining, hvac-data-centers), `/knowledge-hub/` (with engineering-playbook pages, case studies and resources), `/company-profile/` (React page styled with scoped CSS in `app/company-profile/company-profile.css`), `/contact/`, `/about/`, `/legal/`.
+App Router in `app/`. Main routes: `/`, `/mexel432/`, `/tes/`, `/applications/`, `/industries/` (with power-energy, mining, hvac-data-centers), `/knowledge-hub/` (with engineering-playbook pages, case studies and resources), `/contact/`, `/about/`, `/legal/`.
 
 ### Layout
 
 - `app/layout.tsx`: root layout with Navbar, Footer, FloatingCTA, PageTransition and base metadata. Do not put a canonical URL or robots meta here; pages set their own metadata.
 - `app/contact/layout.tsx`: metadata for the client-side contact page.
-- `app/company-profile/page.tsx`: metadata plus `components/company-profile/CompanyProfileContent.tsx`.
 
 ### Components
 
@@ -42,7 +41,7 @@ Key components: `Navbar` (mega menu, mobile menu, keyboard Escape/outside click 
 
 ### Styling
 
-Tailwind CSS utility-first. `app/globals.css` holds base styles and reduced-motion rules. `tailwind.config.ts` defines the palette; `emerald.600` is overridden to `#047857` so white text meets WCAG AA contrast. Company profile styles are scoped under `.company-profile`.
+Tailwind CSS utility-first. `app/globals.css` holds base styles and reduced-motion rules. `tailwind.config.ts` defines the palette; `emerald.600` is overridden to `#047857` so white text meets WCAG AA contrast.
 
 ### TypeScript
 

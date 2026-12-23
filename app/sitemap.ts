@@ -26,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/knowledge-hub/engineering-playbook/safety-compliance",
     "/knowledge-hub/resources",
     "/about",
-    "/company-profile",
     "/contact",
     "/legal",
   ];

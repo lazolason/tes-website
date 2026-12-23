@@ -14,7 +14,7 @@ Next.js 15 (App Router) marketing website for Mexel Energy Sustain (TES), built 
 ## Key Directories
 
 - `app/` - App Router pages, layouts, sitemap, robots and the dev-only contact API route.
-- `components/` - Shared components, including `company-profile/`.
+- `components/` - Shared components.
 - `lib/` - `seo.ts` (metadata helper), `imageLoader.ts`, `analytics.ts`, `navigation.ts`, `data.ts`.
 - `public/` - Static assets copied as-is (`.htaccess`, `contact.php`, `forms/contact.php`, images, icons).
 - `scripts/` - Image optimisation, asset inventory, preview server and smoke tests.

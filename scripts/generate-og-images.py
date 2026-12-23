@@ -52,17 +52,6 @@ PAGES = [
         "accent_soft": (56, 189, 248),
     },
     {
-        "filename": "company-profile.png",
-        "eyebrow": "Company Profile",
-        "title": "Inside Mexel Energy Sustain",
-        "description": "An overview of TES methodology, deployment model and the engineering case for Mexel(R)432 in heavy industry.",
-        "highlights": ["Interactive Profile", "TES Overview", "Delivery Model"],
-        "panel_title": "Profile Coverage",
-        "panel_rows": [("Scope", "TES + Mexel"), ("Audience", "Engineering"), ("Format", "Interactive")],
-        "accent": (245, 158, 11),
-        "accent_soft": (251, 191, 36),
-    },
-    {
         "filename": "mexel432.png",
         "eyebrow": "Product Data Sheet",
         "title": "Mexel(R)432 Performance Emulsion",

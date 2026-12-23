@@ -317,7 +317,7 @@ export default function ContactPage() {
                         value={formData.organisation}
                         onChange={handleChange}
                         className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-                        placeholder="e.g. Eskom Power Station, mine, refinery, etc."
+                        placeholder="e.g. Power station, mine, refinery, etc."
                       />
                     </div>
 
@@ -359,8 +359,8 @@ export default function ContactPage() {
                         className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                       >
                         <option value="">Select one…</option>
-                        <option value="TES for Eskom wet-cooled power stations">
-                          TES for Eskom wet-cooled power stations
+                        <option value="TES for wet-cooled power stations">
+                          TES for wet-cooled power stations
                         </option>
                         <option value="TES for industrial cooling-water systems">
                           TES for industrial cooling-water systems
@@ -477,19 +477,6 @@ export default function ContactPage() {
                   </a>
                 </p>
 
-                {/* WHATSAPP */}
-                <p className="mt-2">
-                  <span className="font-semibold text-emerald-600">WhatsApp:</span>{" "}
-                  <a
-                    href="https://wa.me/27794648298"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-700 hover:text-emerald-900 hover:underline"
-                  >
-                    Chat Directly
-                  </a>
-                </p>
-
                 {/* GENERAL ENQUIRIES */}
                 <p className="mt-4 border-t border-slate-200 pt-2">
                   <span className="font-semibold">General enquiries:</span>{" "}
@@ -499,11 +486,6 @@ export default function ContactPage() {
                   >
                     info@mexelenergysustain.com
                   </a>
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                  Production form submissions are routed through the Afrihost mail server
-                  configured for this domain; direct email remains available if delivery
-                  confirmation is required.
                 </p>
               </div>
             </div>

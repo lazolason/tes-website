@@ -152,10 +152,22 @@ async function runNavigationAndContactSmoke() {
       contactPage.includes("Send a message"),
       "Contact page title is missing",
     );
-  assert(
-    contactPage.includes("Afrihost mail server"),
-    "Contact page deployment note is missing",
-  );
+    assert(
+      !contactPage.includes("Afrihost mail server"),
+      "Contact page should not include the internal mail routing note",
+    );
+    assert(
+      !/Eskom/i.test(contactPage),
+      "Contact page should not mention Eskom",
+    );
+    assert(
+      contactPage.includes("TES for wet-cooled power stations"),
+      "Contact page area of interest is missing the wet-cooled power stations option",
+    );
+    assert(
+      !contactPage.includes("Chat Directly"),
+      "Contact page should not include the WhatsApp Chat Directly link",
+    );
   assert(
     contactPage.includes('action="/contact.php"'),
     "Contact form is not configured to post to /contact.php",
@@ -343,6 +355,10 @@ async function runBuildExportVerification() {
     "Mexel 432 Open Graph image is missing",
   );
   assert(
+    !sitemap.includes("https://mexelenergysustain.com/company-profile/"),
+    "sitemap.xml should not include the removed company-profile route",
+  );
+  assert(
     !sitemap.includes("https://mexelenergysustain.com/products/"),
     "sitemap.xml should not include consolidated /products/ route",
   );
@@ -358,14 +374,28 @@ async function runBuildExportVerification() {
     htaccess.includes("RewriteRule ^knowledge-hub/advanced-engineering/?("),
     ".htaccess is missing the advanced-engineering redirect",
   );
-  for (const stale of ["products", "knowledge-hub/advanced-engineering"]) {
+  for (const stale of ["products", "knowledge-hub/advanced-engineering", "company-profile"]) {
     let exists = true;
     try {
       await fs.access(path.join(exportDir, stale, "index.html"));
     } catch {
       exists = false;
     }
-    assert(!exists, `Consolidated page ${stale} should not be exported`);
+    assert(!exists, `Removed or consolidated page ${stale} should not be exported`);
+  }
+  let removedOgExists = true;
+  try {
+    await fs.access(path.join(exportDir, "og", "company-profile.png"));
+  } catch {
+    removedOgExists = false;
+  }
+  assert(!removedOgExists, "Removed company-profile OG image should not be exported");
+  for (const filePath of textFiles) {
+    const contents = await readText(filePath);
+    assert(
+      !contents.includes("company-profile"),
+      `Exported file still references company-profile: ${path.relative(exportDir, filePath)}`,
+    );
   }
   assert(
     krielPage.includes(

@@ -23,7 +23,6 @@
     "http://127.0.0.1:3301/industries/",
     "http://127.0.0.1:3301/knowledge-hub/",
     "http://127.0.0.1:3301/knowledge-hub/engineering-playbook/",
-    "http://127.0.0.1:3301/company-profile/",
     "http://127.0.0.1:3301/contact/"
   ]
 }

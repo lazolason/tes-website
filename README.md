@@ -25,7 +25,7 @@ npm run analyze          # build with the bundle analyzer
 ## Structure
 
 - `app/` - App Router pages, layouts, metadata, sitemap and robots.
-- `components/` - Shared React components, including `company-profile/`.
+- `components/` - Shared React components.
 - `lib/` - Navigation data, analytics helpers, SEO metadata helper (`lib/seo.ts`) and the image loader (`lib/imageLoader.ts`).
 - `public/` - Static assets copied as-is to `out/` (`.htaccess`, contact form PHP endpoint, images, icons).
 - `scripts/` - Image optimisation, favicon/OG generation, asset inventory, static preview server and smoke tests.
